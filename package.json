@@ -12,5 +12,10 @@
     "check": "node tests/run-checks.mjs",
     "test": "npm run build && npm run check"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "decap-server": "^3.12.0",
+    "npm-run-all2": "^9.1.0"
+  }
 }
