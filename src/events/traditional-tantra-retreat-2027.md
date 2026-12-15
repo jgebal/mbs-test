@@ -25,7 +25,7 @@ prices:
     amount: 300
     note: MBS exclusive price until 1 February 2027, then EUR 355
     deposit: 150
-deposit_note: "Pay the deposit online now. The balance is due by 27 April 2027 (one month before the retreat) and can also be paid in cash on arrival."
+deposit_note: "The balance is due by 27 April 2027 (one month before the retreat) and can also be paid in cash on arrival."
 price_note: "Prices are for twin rooms; single rooms have a supplement. MBS to confirm meals: the page mentions full board (breakfast, lunch and dinner) and also 2 vegetarian meals; the form says half board and lunch."
 included:
   - Daily Yantra creation, philosophy and Kriya

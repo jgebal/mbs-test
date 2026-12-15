@@ -8,7 +8,7 @@ window.MBS_CATALOG = {
   payments: {{ site.payments | json | safe }},
   events: {
     {%- for e in collections.events %}
-    {{ e.fileSlug | json | safe }}: { title: {{ e.data.title | json | safe }}, url: {{ e.url | json | safe }}, start: {{ e.data.start | iso | json | safe }}, end: {{ e.data.end | iso | json | safe }}, status: {{ e.data.booking.status | json | safe }}, venue: {{ (e.data.venue.name if e.data.venue else "") | json | safe }}, options: {{ (e.data.prices or []) | json | safe }}, cancellation: {{ (e.data.cancellation or "") | json | safe }}, depositNote: {{ (e.data.deposit_note or "") | json | safe }} }{% if not loop.last %},{% endif %}
+    {{ e.fileSlug | json | safe }}: { title: {{ e.data.title | json | safe }}, url: {{ e.url | json | safe }}, start: {{ e.data.start | iso | json | safe }}, end: {{ e.data.end | iso | json | safe }}, dateText: {{ e.data.start | dateRange(e.data.end) | json | safe }}, status: {{ e.data.booking.status | json | safe }}, venue: {{ (e.data.venue.name if e.data.venue else "") | json | safe }}, options: {{ (e.data.prices or []) | json | safe }}, cancellation: {{ (e.data.cancellation or "") | json | safe }}, depositNote: {{ (e.data.deposit_note or "") | json | safe }} }{% if not loop.last %},{% endif %}
     {%- endfor %}
   },
   products: {

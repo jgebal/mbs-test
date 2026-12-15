@@ -22,7 +22,7 @@
       if (ev.status === "on_sale" && opt && ev.end >= C.buildDate) {
         item = { kind: "event", slug: q.get("event"), title: ev.title, url: ev.url, label: opt.label, total: Number(opt.amount),
                  payNow: opt.deposit ? Number(opt.deposit) : Number(opt.amount), deposit: !!opt.deposit,
-                 dates: ev.start === ev.end ? ev.start : ev.start + " to " + ev.end, venue: ev.venue,
+                 dates: ev.dateText, venue: ev.venue,
                  cancellation: ev.cancellation, depositNote: ev.depositNote };
       }
     } else if (q.get("product") && C.products[q.get("product")]) {
