@@ -1,0 +1,16 @@
+{
+  "name": "mbs-cyprus-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototype redesign of mbscyprus.com built with Eleventy and Decap CMS. All payments, emails and forms are mocked.",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "cms": "decap-server",
+    "dev": "run-p cms start",
+    "check": "node tests/run-checks.mjs",
+    "test": "npm run build && npm run check"
+  },
+  "license": "UNLICENSED"
+}
