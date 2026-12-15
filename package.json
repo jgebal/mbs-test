@@ -9,13 +9,15 @@
     "build": "eleventy",
     "cms": "decap-server",
     "dev": "run-p cms start",
-    "check": "node tests/run-checks.mjs",
-    "test": "npm run build && npm run check"
+    "check": "node tests/run-checks.mjs && node tests/behaviour.mjs",
+    "test": "eleventy --quiet && node tests/run-checks.mjs && node tests/behaviour.mjs"
   },
   "license": "UNLICENSED",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
+    "cheerio": "^1.2.0",
     "decap-server": "^3.12.0",
+    "gray-matter": "^4.0.3",
     "npm-run-all2": "^9.1.0"
   }
 }

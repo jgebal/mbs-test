@@ -15,7 +15,7 @@ permalink: /festival/
   {% if f %}
     {% if f.data.image and (f.data.image | imageExists) %}<img class="event-image" src="{{ f.data.image }}" alt="{{ f.data.image_alt }}">{% endif %}
     <p>{{ f.data.summary }}</p>
-    <p><a class="btn btn-primary" href="{{ f.url }}">Dates, tickets and details</a> {% if f.data.timetable %}<a class="btn btn-ghost" href="{{ f.url }}timetable/">Timetable</a>{% endif %}</p>
+    <p><a class="btn btn-primary" href="{{ f.url }}">Dates, tickets and details</a> {% if f.data.has_timetable %}<a class="btn btn-ghost" href="{{ f.url }}timetable/">Timetable</a>{% endif %}</p>
   {% else %}
     <p>The dates of the next festival will be announced soon. <a href="/whats-on/">See what's on</a>.</p>
   {% endif %}

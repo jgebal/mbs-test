@@ -24,7 +24,7 @@ included:
   - Access to 70+ exhibitors in the MBS Marketplace
   - Yoga and movement classes for all levels, with activities for children
 cancellation: Day tickets can be transferred to another person. See the Cancellation & Refund Policy for details.
-timetable: true
+has_timetable: true
 ---
 The 2026 edition of the MBS Wellbeing Festival celebrated 25 years of Mind, Body and Spirit Cyprus, honouring a quarter century of holistic living, conscious community, and spiritual exploration.
 

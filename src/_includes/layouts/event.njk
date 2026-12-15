@@ -35,7 +35,7 @@ layout: layouts/base.njk
       </section>
       {% endif %}
 
-      {% if timetable and not past %}
+      {% if has_timetable and not past %}
       <p><a class="btn btn-secondary" href="/events/{{ slug }}/timetable/">See the timetable</a></p>
       {% endif %}
 

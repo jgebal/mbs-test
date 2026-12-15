@@ -80,6 +80,7 @@ collections:
         fields:
           - { label: Name, name: name, widget: string }
           - { label: "Short bio", name: bio, widget: text }
+      - { label: "Has a timetable page", name: has_timetable, widget: boolean, required: false }
       - { label: "Description", name: body, widget: markdown }
 
   - name: shop
