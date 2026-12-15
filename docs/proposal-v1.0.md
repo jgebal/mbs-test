@@ -47,7 +47,7 @@ MkDocs was considered specifically. Its strengths (documentation navigation, ver
 | Fix a typo on a page | Elementor editor | Form editor or Markdown text box with preview |
 | Plugin updates and security patches | Monthly, risky, often skipped | None on the site itself. No database, no PHP, no login page to attack |
 | Undo a mistake | Hard without backups | Every save is a version in git; any previous version can be restored |
-| Speed | 2+ s server response, 4.4 MB homepage | Pre-built pages served from a CDN; prototype homepage is well under 1 MB |
+| Speed | 2+ s server response, 4.4 MB homepage | Pre-built pages served from a CDN; prototype homepage is about 55 KB in total |
 
 What becomes **harder**:
 - Very free-form, one-off page designs. Staff choose from a set of page blocks rather than dragging widgets anywhere. This is deliberate: consistency is what makes the site easy to use.

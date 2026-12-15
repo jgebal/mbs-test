@@ -41,7 +41,7 @@ Status: **Done** = implemented and covered by an automated check; **Done (manual
 | N2 | Overloaded mega menus | Six-item navigation; About sub-pages in the footer | Manual review | Done (manual) |
 | N3 | No H1, missing alt text, JS-only links | One H1 per page, alt text, real links, labelled fields, skip link | Accessibility checks (4) | Done |
 | N4 | Unicode bold, look-alike Greek letters, typos | Plain text; typos fixed; lint fails on these patterns | Check "Content and tone lint" | Done |
-| P1 | 4.4 MB homepage, 226 requests, 2 s TTFB | No web fonts, one CSS and one JS file, compressed WebP images; homepage about 0.1 MB | Check "Page weight budget" (homepage budget 400 KB) | Done |
+| P1 | 4.4 MB homepage, 226 requests, 2 s TTFB | No web fonts, one CSS and one JS file, compressed WebP images; homepage about 55 KB in total | Check "Page weight budget" (homepage budget 400 KB) | Done |
 | PAY | Few payment options | Mock checkout with card, Apple Pay, Google Pay, PayPal, Revolut Pay, Klarna (over EUR 200), bank transfer, QuickPay and deposits | Check "payment method ... missing", behaviour tests | Done |
 | MOB | (Found in prototype review) Book button far down on mobile | Key facts with Book buttons shown before the description on small screens | Headless render at 390 px | Done (manual) |
 | I18N | Greek version later | Language switcher with EL marked "coming soon" | Check "Language switcher is prepared for Greek" | Done |
