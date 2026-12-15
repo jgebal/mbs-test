@@ -8,6 +8,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function eur(n) { n = Number(n); return "EUR " + (Number.isInteger(n) ? n : n.toFixed(2)); }
   function $(sel) { return doc.querySelector(sel); }
+  function field(form, n) { return form.querySelector("[name=\"" + n + "\"]"); }
 
   // ---- Checkout page -------------------------------------------------------
   var root = $("[data-checkout]");
@@ -61,22 +62,22 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var err = $("[data-form-error]"); err.hidden = true;
-        var name = form.name.value.trim(), email = form.email.value.trim(), method = form.querySelector("input[name=method]:checked").value;
+        var name = field(form, "name").value.trim(), email = field(form, "email").value.trim(), method = form.querySelector("input[name=method]:checked").value;
         var problems = [];
         if (!name) problems.push("Please enter your name.");
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) problems.push("Please enter a valid email address.");
-        if (!form.terms.checked) problems.push("Please confirm that you have read the Terms and the Cancellation & Refund Policy.");
+        if (!field(form, "terms").checked) problems.push("Please confirm that you have read the Terms and the Cancellation & Refund Policy.");
         if (method === "card") {
-          var num = (form.card.value || "").replace(/\s+/g, "");
+          var num = (field(form, "card").value || "").replace(/\s+/g, "");
           if (num !== "4242424242424242") problems.push("This prototype only accepts the test card 4242 4242 4242 4242. Never enter a real card here.");
         }
         if (problems.length) { err.textContent = problems.join(" "); err.hidden = false; return; }
         var ref = "MBS-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-        var order = { ref: ref, item: item, method: method, name: name, email: email, phone: form.phone.value.trim(),
-                      diet: form.diet ? form.diet.value.trim() : "", news: form.news.checked, created: new Date().toISOString(),
+        var order = { ref: ref, item: item, method: method, name: name, email: email, phone: field(form, "phone").value.trim(),
+                      diet: field(form, "diet") ? field(form, "diet").value.trim() : "", news: field(form, "news").checked, created: new Date().toISOString(),
                       status: (method === "bank" || method === "quickpay") ? "awaiting_payment" : "paid" };
         try { sessionStorage.setItem("mbs-last-order", JSON.stringify(order)); } catch (x) {}
-        form.card.value = ""; form.cvc.value = "";
+        field(form, "card").value = ""; field(form, "cvc").value = "";
         location.href = "/book/confirmation/";
       });
     }
