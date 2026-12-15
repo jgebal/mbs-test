@@ -1,0 +1,100 @@
+# MBS Cyprus - website prototype
+
+A working prototype of the redesigned **mbscyprus.com**, built from the findings in
+[`docs/assessment-v1.0.md`](docs/assessment-v1.0.md) and the plan in
+[`docs/proposal-v1.0.md`](docs/proposal-v1.0.md). How each finding was implemented and
+checked is in [`docs/verification-v1.0.md`](docs/verification-v1.0.md).
+
+> **Everything external is mocked.** Payments, emails, forms, maps and social links do not
+> connect to anything. The prototype makes no network requests (enforced by a Content
+> Security Policy and by the automated checks).
+
+## What is in this folder
+
+| Path | What it is |
+|---|---|
+| `docs/` | Assessment, proposal and verification documents (versioned) |
+| `src/events/` | One file per event. **This is where most editing happens.** |
+| `src/shop/` | Shop products |
+| `src/_data/` | Company details, contact, FAQ, team, testimonials, timetable |
+| `src/*.njk`, `src/*.md` | Pages (home, what's on, past events, legal pages, ...) |
+| `src/_includes/` | Page templates (developer area) |
+| `src/assets/` | Stylesheet, scripts, images |
+| `src/admin/` | The staff editor (Decap CMS, served locally) |
+| `tests/` | Automated self-checks |
+
+## Run it on your computer (Windows, macOS or Linux)
+
+1. Install **Node.js LTS** (version 20 or newer) from nodejs.org.
+2. Open a terminal in this folder and run once:
+   ```
+   npm install
+   ```
+3. Start the site **and** the editor:
+   ```
+   npm run dev
+   ```
+4. Open **http://localhost:8080** for the website and **http://localhost:8080/admin/** for the editor.
+
+Only the website, without the editor: `npm start`. Build the static files into `_site/`: `npm run build`.
+
+## For MBS staff: how to add or change an event
+
+1. Open http://localhost:8080/admin/ and choose **Events**.
+2. Click **New Event** (or open an existing one).
+3. Fill in the form: title, category, dates, venue, short summary, prices (one line per option,
+   with an optional deposit), what's included, cancellation summary, booking status, photo and
+   photo description.
+4. Click **Publish**. The website updates within a second or two.
+
+Things you never need to do any more:
+- Remove past events from menus or the homepage. Once an event's end date has passed it moves
+  to **Past events** automatically (in production, a daily rebuild does this; the browser also
+  hides anything out of date).
+- Create a separate shop product for tickets. The **Book** buttons come from the prices you entered.
+- Copy prices into several places. Each price lives in one field.
+
+Booking status options:
+- **On sale** - shows a Book button for each price option.
+- **Coming soon** - shows "Notify me when tickets open".
+- **Register interest** - shows a short interest form.
+- **Free** - no booking; optional contribution link.
+- **Sold out** - shows a waiting-list note.
+
+Text marked in yellow on the site ("To confirm") is information that MBS still needs to check.
+See the list at the end of `docs/verification-v1.0.md`.
+
+## Automated self-checks
+
+```
+npm test            # build, then run all checks (structure, mocks, events, transparency, tone, budgets, behaviour)
+npm run check:cms   # check that the editor backend can read the content
+```
+
+`npm test` writes a report to `test-report.txt`. It fails if, for example, a past event appears
+in an upcoming list, a page has a broken link, an image lacks a description, a script tries to
+contact the internet, the cookie banner loses its "Reject all" button, or an event on sale has
+no price or cancellation summary. It also rebuilds the site "in the future" to prove that events
+move to the archive on their own.
+
+## Mocked services (prototype only)
+
+| In the live site | In this prototype |
+|---|---|
+| Stripe / PayPal / Revolut Pay / Klarna checkout | `/book/` simulates the payment; only the test card 4242 4242 4242 4242 is accepted; nothing is stored or sent |
+| Confirmation emails | Shown as a preview on `/book/confirmation/` |
+| Forms (contact, newsletter, exhibitor, notify me) | The entered values are shown on screen, nothing is sent |
+| Maps, social media, WhatsApp | Links go to `/external/`, which shows where they would lead |
+| Analytics | Not included. The consent banner records the choice in the browser only |
+| Bank details | `CY00 ... (DEMO)` placeholder IBAN |
+
+## Images
+
+Six images (logo, festival banner, 25-years logo, Deep Blue Exhale, Nicosia day) were taken from
+the live site and compressed. Events without an image show a coloured placeholder card. In the
+editor, add a photo and its description to any event.
+
+## Technology
+
+Eleventy 3 (static site generator), Decap CMS 3 (editor, vendored in `src/admin/vendor`, MIT
+licence), plain HTML/CSS/JavaScript with no framework. Tests use cheerio, gray-matter and jsdom.

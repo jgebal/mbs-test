@@ -10,7 +10,8 @@
     "cms": "decap-server",
     "dev": "run-p cms start",
     "check": "node tests/run-checks.mjs && node tests/behaviour.mjs",
-    "test": "eleventy --quiet && node tests/run-checks.mjs && node tests/behaviour.mjs"
+    "test": "eleventy --quiet && node tests/run-checks.mjs && node tests/behaviour.mjs",
+    "check:cms": "node tests/cms-smoke.mjs"
   },
   "license": "UNLICENSED",
   "devDependencies": {
