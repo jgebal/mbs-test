@@ -23,7 +23,7 @@ permalink: /
       {% endif %}
     </div>
     {% if next and next.data.image and (next.data.image | imageExists) %}
-    <img class="hero-image" src="{{ next.data.image }}" alt="{{ next.data.image_alt }}" width="640" height="239">
+    <img class="hero-image" src="{{ next.data.image }}" alt="{{ next.data.image_alt }}">
     {% endif %}
   </div>
 </section>

@@ -56,6 +56,42 @@ layout: layouts/base.njk
 
     <aside class="key-facts" aria-labelledby="kf-title" data-key-facts>
       <h2 id="kf-title">Key facts</h2>
+      {%- set mp = prices | minPrice -%}
+      {%- set deps = [] -%}{%- for p in prices %}{% if p.deposit %}{% set deps = (deps.push(p.deposit), deps) %}{% endif %}{% endfor -%}
+      <p class="kf-summary">{{ start | dateRange(end) }}{% if venue %}<br>{{ venue.name }}{% if venue.area %}, {{ venue.area }}{% endif %}{% endif %}
+        {% if mp !== null %}<br><strong>{% if mp == 0 and prices.length > 1 %}From free{% else %}From {{ mp | eur }}{% endif %}</strong>{% if deps.length %} &middot; deposit from {{ (deps | sort)[0] | eur }}{% endif %}{% elif booking.status == "free" %}<br><strong>Free entry</strong>{% endif %}</p>
+      <div class="booking-box booking-top" data-booking-box {% if past %}hidden{% endif %}>
+        {% if booking.message %}<p>{{ booking.message }}</p>{% endif %}
+        {% if booking.status == "on_sale" %}
+          {% for p in prices %}
+            <a class="btn btn-primary btn-block" href="/book/?event={{ slug }}&amp;option={{ loop.index0 }}">Book: {{ p.label }}{% if p.deposit %} - deposit {{ p.deposit | eur }}{% else %} - {{ p.amount | eur }}{% endif %}</a>
+          {% endfor %}
+          <p class="small">By booking you agree to our <a href="/terms/">Terms</a> and <a href="/refund-policy/">Cancellation & Refund Policy</a>.</p>
+        {% elif booking.status == "coming_soon" %}
+          <form class="mock-form" data-mock-form="Notify me when tickets open: {{ title }}" action="/" method="get">
+            <label for="notify-email">Your email</label>
+            <input id="notify-email" name="email" type="email" required autocomplete="email">
+            <button class="btn btn-primary btn-block" type="submit">Notify me when tickets open</button>
+          </form>
+        {% elif booking.status == "enquire" %}
+          <form class="mock-form" data-mock-form="Register interest: {{ title }}" action="/" method="get">
+            <label for="int-name">Name</label>
+            <input id="int-name" name="name" required autocomplete="name">
+            <label for="int-email">Email</label>
+            <input id="int-email" name="email" type="email" required autocomplete="email">
+            <label for="int-q">Question (optional)</label>
+            <textarea id="int-q" name="question" rows="3"></textarea>
+            <button class="btn btn-primary btn-block" type="submit">Register your interest</button>
+          </form>
+        {% elif booking.status == "free" %}
+          <p><strong>Free entry, no booking needed.</strong></p>
+          <a class="btn btn-secondary btn-block" href="/shop/support-the-mbs-movement/">Support the MBS Movement (optional)</a>
+        {% elif booking.status == "sold_out" %}
+          <p><strong>Sold out.</strong> <a href="/contact/">Contact us</a> to join the waiting list.</p>
+        {% endif %}
+      </div>
+      <details class="kf-details" open>
+        <summary>All details</summary>
       <dl>
         <dt>When</dt>
         <dd>{{ start | dateRange(end) }}{% if times %}<br>{{ times }}{% endif %}
@@ -99,36 +135,6 @@ layout: layouts/base.njk
         <dd>{{ cancellation or "See the Cancellation & Refund Policy." }} <a href="/refund-policy/">Full policy</a></dd>
       </dl>
 
-      <div class="booking-box" data-booking-box {% if past %}hidden{% endif %}>
-        {% if booking.message %}<p>{{ booking.message }}</p>{% endif %}
-        {% if booking.status == "on_sale" %}
-          {% for p in prices %}
-            <a class="btn btn-primary btn-block" href="/book/?event={{ slug }}&amp;option={{ loop.index0 }}">Book: {{ p.label }}{% if p.deposit %} - deposit {{ p.deposit | eur }}{% else %} - {{ p.amount | eur }}{% endif %}</a>
-          {% endfor %}
-          <p class="small">By booking you agree to our <a href="/terms/">Terms</a> and <a href="/refund-policy/">Cancellation & Refund Policy</a>.</p>
-        {% elif booking.status == "coming_soon" %}
-          <form class="mock-form" data-mock-form="Notify me when tickets open: {{ title }}" action="/" method="get">
-            <label for="notify-email">Your email</label>
-            <input id="notify-email" name="email" type="email" required autocomplete="email">
-            <button class="btn btn-primary btn-block" type="submit">Notify me when tickets open</button>
-          </form>
-        {% elif booking.status == "enquire" %}
-          <form class="mock-form" data-mock-form="Register interest: {{ title }}" action="/" method="get">
-            <label for="int-name">Name</label>
-            <input id="int-name" name="name" required autocomplete="name">
-            <label for="int-email">Email</label>
-            <input id="int-email" name="email" type="email" required autocomplete="email">
-            <label for="int-q">Question (optional)</label>
-            <textarea id="int-q" name="question" rows="3"></textarea>
-            <button class="btn btn-primary btn-block" type="submit">Register your interest</button>
-          </form>
-        {% elif booking.status == "free" %}
-          <p><strong>Free entry, no booking needed.</strong></p>
-          <a class="btn btn-secondary btn-block" href="/shop/support-the-mbs-movement/">Support the MBS Movement (optional)</a>
-        {% elif booking.status == "sold_out" %}
-          <p><strong>Sold out.</strong> <a href="/contact/">Contact us</a> to join the waiting list.</p>
-        {% endif %}
-      </div>
     </aside>
   </div>
 
