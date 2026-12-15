@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+title: Festival timetable
+description: Timetable of the MBS Wellbeing Festival by day and room.
+permalink: /events/the-mind-body-spirit-wellbeing-festival-2027/timetable/
+---
+<div class="container section">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/events/the-mind-body-spirit-wellbeing-festival-2027/">Festival 2027</a> / <span>Timetable</span></nav>
+  <header class="page-header">
+    <h1>Festival timetable</h1>
+    <p class="lead">{{ timetable.note }} No booking is needed for classes: please be in the room 5-10 minutes before the start.</p>
+  </header>
+  <div class="filters" data-tt-filters hidden>
+    <span class="filters-label">Day:</span>
+    <button type="button" class="chip" aria-pressed="true" data-tt-day="all">Both days</button>
+    {% for key, label in timetable.days %}<button type="button" class="chip" aria-pressed="false" data-tt-day="{{ key }}">{{ key }}</button>{% endfor %}
+    <label class="inline" for="tt-room">Room:</label>
+    <select id="tt-room" data-tt-room><option value="all">All rooms</option>
+      {% set rooms = [] %}{% for s in timetable.sessions %}{% if not (s.room in rooms) %}{% set rooms = (rooms.push(s.room), rooms) %}{% endif %}{% endfor %}
+      {% for r in rooms %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+    </select>
+  </div>
+  {% for key, label in timetable.days %}
+  <section class="tt-day" data-day="{{ key }}">
+    <h2>{{ label }}</h2>
+    <table class="timetable">
+      <caption class="visually-hidden">Sessions on {{ label }}</caption>
+      <thead><tr><th scope="col">Time</th><th scope="col">Session</th><th scope="col">Room</th></tr></thead>
+      <tbody>
+      {% for s in timetable.sessions | sort(false, false, "start") %}{% if s.day == key %}
+        <tr data-room="{{ s.room }}"><td>{{ s.start }} - {{ s.end }}</td><td{% if s.lang != "en" %} lang="{{ s.lang }}"{% endif %}>{{ s.title }}</td><td>{{ s.room }}</td></tr>
+      {% endif %}{% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endfor %}
+</div>

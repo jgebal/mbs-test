@@ -1,0 +1,17 @@
+---
+layout: layouts/page.njk
+title: Meet the team
+eyebrow: About MBS Cyprus
+lead: The people who make MBS happen.
+permalink: /about/team/
+---
+<ul class="team-grid">
+  {% for p in team.items %}
+  <li class="person-card">
+    <h2>{{ p.name }}</h2>
+    <p>{{ p.roles | join(" &middot; ") | safe }}</p>
+    {% if p.email %}<p class="small">{{ p.email }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+<p>To reach any of us, use the <a href="/contact/">contact page</a>.</p>

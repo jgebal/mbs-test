@@ -1,0 +1,10 @@
+---
+layout: layouts/page.njk
+title: Journal
+lead: Stories, interviews and insights from the MBS community.
+permalink: /journal/
+---
+<ul class="journal-list">
+  {% for j in journal %}<li><h2>{{ j.title }}</h2><p>{{ j.teaser }}</p></li>{% endfor %}
+</ul>
+<p class="small">Full articles are not part of this prototype. In the live site each title opens the article.</p>

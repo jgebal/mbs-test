@@ -1,0 +1,70 @@
+---
+layout: layouts/base.njk
+title: Home
+description: Mind, Body & Spirit Cyprus - festivals, retreats, travel and wellbeing events in Cyprus for 25 years.
+permalink: /
+---
+{%- set featured = collections.upcomingEvents | where("featured", true) -%}
+{%- set next = featured[0] or collections.upcomingEvents[0] -%}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">{{ site.tagline }}</p>
+      <h1>Wellbeing festivals, retreats and journeys in Cyprus</h1>
+      <p class="lead">For 25 years, Mind, Body &amp; Spirit Cyprus has been bringing people together through holistic wellbeing, personal growth, conscious living and meaningful experiences.</p>
+      {% if next %}
+      <div class="next-event" data-end="{{ next.data.end | iso }}">
+        <p class="next-label">Next up</p>
+        <p class="next-title"><a href="{{ next.url }}">{{ next.data.title }}</a></p>
+        <p>{{ next.data.start | dateRange(next.data.end) }} &middot; {{ next.data.venue.name }}, {{ next.data.venue.area }}</p>
+        <p><a class="btn btn-primary" href="{{ next.url }}">{% if next.data.booking.status == "on_sale" %}Book now{% else %}See details{% endif %}</a>
+           <a class="btn btn-ghost" href="/whats-on/">All upcoming events</a></p>
+      </div>
+      {% endif %}
+    </div>
+    {% if next and next.data.image and (next.data.image | imageExists) %}
+    <img class="hero-image" src="{{ next.data.image }}" alt="{{ next.data.image_alt }}" width="640" height="239">
+    {% endif %}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>What's on</h2>
+    <a href="/whats-on/">See all upcoming events</a>
+  </div>
+  <div class="card-grid" data-upcoming-list>
+    {% for item in collections.upcomingEvents | limit(4) %}{% include "partials/event-card.njk" %}{% endfor %}
+  </div>
+  <p class="empty-note" data-empty-note hidden>New events are coming soon. <a href="/past-events/">Browse past events</a> in the meantime.</p>
+</section>
+
+<section class="band">
+  <div class="container band-inner">
+    <img src="/assets/img/mbs-25-years.webp" alt="Mind, Body &amp; Spirit Cyprus 25 years anniversary logo" width="300" height="300" loading="lazy">
+    <div>
+      <h2>One community, many ways to connect</h2>
+      <p>What began as a gathering around mind, body and spirit has evolved into a growing wellbeing ecosystem connecting festivals, transformational travel, retreats, daily wellbeing practices, education, corporate wellbeing, and a vibrant community of practitioners, creators and organisations.</p>
+      <p><a class="btn btn-secondary" href="/about/">Our story</a> <a class="btn btn-ghost" href="/get-involved/">Get involved</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <h2>What people say</h2>
+  <div class="testimonials">
+    {% for t in testimonials | limit(3) %}
+    <blockquote><p>{{ t.quote }}</p><footer>{{ t.name }}{% if t.role %}, <span>{{ t.role }}</span>{% endif %}</footer></blockquote>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>From the journal</h2>
+    <a href="/journal/">Read the journal</a>
+  </div>
+  <ul class="journal-list">
+    {% for j in journal %}<li><h3>{{ j.title }}</h3><p>{{ j.teaser }}</p></li>{% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,40 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <section>
+      <h2 class="footer-title">{{ site.name }}</h2>
+      <p>{{ site.company.legalName }}<br>{{ site.company.registration }}<br>{{ site.company.address }}</p>
+      <p>Tel: <a href="/contact/">{{ site.contact.phone }}</a><br>Email: <a href="/contact/">{{ site.contact.email }}</a><br>{{ site.contact.hours }}</p>
+    </section>
+    <section>
+      <h2 class="footer-title">Explore</h2>
+      <ul class="plain">
+        <li><a href="/whats-on/">What's on</a></li>
+        <li><a href="/past-events/">Past events</a></li>
+        {% for item in navigation.about %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}
+      </ul>
+    </section>
+    <section>
+      <h2 class="footer-title">Good to know</h2>
+      <ul class="plain">
+        {% for item in navigation.legal %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}
+        <li><button type="button" class="link-button" data-open-cookie-settings>Cookie settings</button></li>
+      </ul>
+      <p class="pay-logos" aria-label="Accepted payment methods">We accept: {{ site.payments.online | join(", ") }}, bank transfer and QuickPay.</p>
+    </section>
+    <section>
+      <h2 class="footer-title">Stay updated</h2>
+      <form class="mock-form newsletter" data-mock-form="Newsletter sign-up" action="/" method="get">
+        <label for="nl-name">Name</label>
+        <input id="nl-name" name="name" autocomplete="name">
+        <label for="nl-email">Email</label>
+        <input id="nl-email" name="email" type="email" autocomplete="email" required>
+        <button class="btn btn-secondary" type="submit">Subscribe</button>
+        <p class="small">You can unsubscribe at any time. See our <a href="/privacy/">Privacy & Cookies</a> page.</p>
+      </form>
+      <ul class="plain social">
+        {% for s in site.social %}<li><a href="{{ s.url | ext }}">{{ s.name }}</a></li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+  <p class="container small copyright">&copy; {{ buildDate | year }} {{ site.name }}. Prototype built with Eleventy. Website content &copy; MBS Cyprus.</p>
+</footer>

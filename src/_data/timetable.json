@@ -1,0 +1,666 @@
+{
+ "edition": "2026",
+ "note": "Timetable of the 2026 festival (14-15 November 2026), shown as an example. The 2027 timetable will be published here.",
+ "days": {
+  "Saturday": "Saturday 14 November 2026",
+  "Sunday": "Sunday 15 November 2026 (partial)"
+ },
+ "sessions": [
+  {
+   "day": "Saturday",
+   "room": "Phoenix",
+   "title": "Vinyasa Yoga",
+   "start": "11:00",
+   "end": "11:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Phoenix",
+   "title": "Hip Opening & Splits",
+   "start": "12:00",
+   "end": "12:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Phoenix",
+   "title": "Yoga Dance",
+   "start": "13:00",
+   "end": "13:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Phoenix",
+   "title": "People's Flow!",
+   "start": "14:00",
+   "end": "14:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Phoenix",
+   "title": "Awaken Your Inner Compass - Kundalini Session",
+   "start": "15:00",
+   "end": "15:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Phoenix",
+   "title": "Knowing What You're Searching For",
+   "start": "16:00",
+   "end": "17:00",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Phoenix",
+   "title": "Yoga Nidra",
+   "start": "17:00",
+   "end": "18:00",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Phoenix",
+   "title": "Ceremonial Cacao Immersion",
+   "start": "19:00",
+   "end": "19:30",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Phoenix",
+   "title": "Ecstatic Dance - Unlock your potential",
+   "start": "19:30",
+   "end": "20:30",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Phoenix",
+   "title": "Sound Healing Integration",
+   "start": "20:30",
+   "end": "21:15",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Olympic",
+   "title": "Kuan Yin Qigong for Hormonal Balance",
+   "start": "11:00",
+   "end": "11:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Olympic",
+   "title": "Unveil Your Voice - Voice Activation",
+   "start": "12:30",
+   "end": "13:30",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Olympic",
+   "title": "Classical Tantra & its Insight on Kundalini",
+   "start": "14:00",
+   "end": "15:00",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Olympic",
+   "title": "Pause, Observe, Renew - Find the Inner Calm and Joy",
+   "start": "15:30",
+   "end": "16:20",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Olympic",
+   "title": "Inner Alchemy with the Healing Sounds Meditation",
+   "start": "16:30",
+   "end": "17:20",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Olympic",
+   "title": "Stairway to Heaven",
+   "start": "17:30",
+   "end": "18:20",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Olympic",
+   "title": "Living Life with Pleasure: Returning to the Wisdom of the Body",
+   "start": "18:30",
+   "end": "20:00",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Gamma",
+   "title": "Unblock your soul using your birthdate",
+   "start": "11:00",
+   "end": "11:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Gamma",
+   "title": "8th Chakra - Lotus Heart Activation",
+   "start": "12:00",
+   "end": "12:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Gamma",
+   "title": "Tarot 101: Entering the Arcana",
+   "start": "13:00",
+   "end": "14:30",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Gamma",
+   "title": "Η δύναμη των λέξεων",
+   "start": "15:00",
+   "end": "15:50",
+   "lang": "el"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Gamma",
+   "title": "Practical Tantra",
+   "start": "16:00",
+   "end": "16:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Gamma",
+   "title": "Listen to your Design - A sensory Experience through your Design",
+   "start": "17:00",
+   "end": "17:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Gamma",
+   "title": "Live Family Constellation Group",
+   "start": "18:00",
+   "end": "19:30",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Beta",
+   "title": "Ο Αθέατος Κόσμος της Ανθρώπινης Προσωπικότητας",
+   "start": "11:00",
+   "end": "11:50",
+   "lang": "el"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Beta",
+   "title": "Ayurveda - The science of life from Ancient Wisdom to Modern Wellness",
+   "start": "12:00",
+   "end": "12:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Beta",
+   "title": "Clairvoyance in Animal Communication",
+   "start": "13:00",
+   "end": "14:30",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Beta",
+   "title": "Loved Without Losing Yourself: The Inner Shift from Overgiving to Wholeness",
+   "start": "15:00",
+   "end": "15:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Beta",
+   "title": "The 4th Element",
+   "start": "16:00",
+   "end": "16:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Beta",
+   "title": "TCM: The Mind Understands. The Body Still Feels on Alert.",
+   "start": "18:00",
+   "end": "18:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Megaron Beta",
+   "title": "Paradox.Ality",
+   "start": "19:00",
+   "end": "20:00",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium A",
+   "title": "Listening to Spirit: The Story Behind The Auburn Guide",
+   "start": "11:00",
+   "end": "11:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium A",
+   "title": "Water - The Elixir of Life",
+   "start": "12:00",
+   "end": "12:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium A",
+   "title": "Gemmotherapy: The Science of Plant Buds",
+   "start": "13:00",
+   "end": "13:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium A",
+   "title": "Advance Self Healing",
+   "start": "14:00",
+   "end": "14:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium A",
+   "title": "40+ Metamorphosis: Reclaim Your Energy. Rediscover Yourself.",
+   "start": "15:00",
+   "end": "15:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium A",
+   "title": "Η κρυφή θέση που ορίζει τις σχέσεις και τα χρήματα σου",
+   "start": "16:00",
+   "end": "16:50",
+   "lang": "el"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium A",
+   "title": "Στόχοι & Προσανατολισμοί Σωματείου Εναλλακτικών Θεραπευτών",
+   "start": "17:00",
+   "end": "17:50",
+   "lang": "el"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium A",
+   "title": "The Courage To Live",
+   "start": "18:00",
+   "end": "18:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium A",
+   "title": "M.W.O. Lakhophsky",
+   "start": "19:00",
+   "end": "19:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium B",
+   "title": "Wear Your Essence - How Human Design Can Shape Your Personal Brand",
+   "start": "11:00",
+   "end": "11:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium B",
+   "title": "The 3 Lies About Manifestation And Why Your Life Still Hasn't Changed",
+   "start": "12:00",
+   "end": "12:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium B",
+   "title": "What if Joy is part of the Work?",
+   "start": "13:00",
+   "end": "13:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium B",
+   "title": "Laugh the Stress Away!",
+   "start": "14:00",
+   "end": "14:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium B",
+   "title": "Новое знакомство с ДНК растений через эфирные масла",
+   "start": "15:00",
+   "end": "15:50",
+   "lang": "ru"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium B",
+   "title": "Practical Magick",
+   "start": "16:00",
+   "end": "16:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium B",
+   "title": "Το Thetahealing® και τα Οφέλη του",
+   "start": "17:00",
+   "end": "17:50",
+   "lang": "el"
+  },
+  {
+   "day": "Saturday",
+   "room": "Atrium B",
+   "title": "Art Therapy",
+   "start": "18:00",
+   "end": "19:30",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "ELIA Outdoors / MEGARON ALPHA",
+   "title": "Flow State - Energising Vinyasa",
+   "start": "11:00",
+   "end": "11:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "ELIA Outdoors / MEGARON ALPHA",
+   "title": "The H.art of Sound",
+   "start": "12:00",
+   "end": "12:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "ELIA Outdoors / MEGARON ALPHA",
+   "title": "Kali Calling",
+   "start": "13:00",
+   "end": "13:50",
+   "lang": "en"
+  },
+  {
+   "day": "Saturday",
+   "room": "ELIA Outdoors / MEGARON ALPHA",
+   "title": "Saurabh Bothra - Habuild (Yoga) live stream",
+   "start": "14:00",
+   "end": "14:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Phoenix",
+   "title": "Arm Balance & Handstand",
+   "start": "10:00",
+   "end": "10:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Phoenix",
+   "title": "Tantra Yoga",
+   "start": "11:00",
+   "end": "12:20",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Phoenix",
+   "title": "Play with Balance",
+   "start": "12:30",
+   "end": "13:20",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Phoenix",
+   "title": "Breath to Bloom",
+   "start": "13:30",
+   "end": "14:20",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Phoenix",
+   "title": "Breath & Sound - Awaken the Inner Flow",
+   "start": "14:30",
+   "end": "15:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Phoenix",
+   "title": "Let the light travel in your body - Yin Yoga Class",
+   "start": "16:00",
+   "end": "16:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Phoenix",
+   "title": "Free your Voice (playshop)",
+   "start": "17:30",
+   "end": "19:00",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Phoenix",
+   "title": "Closing Ceremony - Ecstatic dance",
+   "start": "19:00",
+   "end": "20:20",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Phoenix",
+   "title": "Ocean of Sound",
+   "start": "20:30",
+   "end": "21:30",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Olympic",
+   "title": "Atlantean Breath - Return to Wholeness",
+   "start": "10:00",
+   "end": "10:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Olympic",
+   "title": "An Alchemy of Mindful Sound",
+   "start": "11:20",
+   "end": "12:10",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Olympic",
+   "title": "528 Yoga - QiGong",
+   "start": "12:30",
+   "end": "13:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Olympic",
+   "title": "Women's Ritual Circle",
+   "start": "14:10",
+   "end": "15:40",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Olympic",
+   "title": "Kirtan Session",
+   "start": "16:00",
+   "end": "17:00",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Olympic",
+   "title": "Authenticity Lab",
+   "start": "17:30",
+   "end": "19:00",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Gamma",
+   "title": "\"Removing Fear with Salt\" - A Traditional Cypriot Spiritual Practice",
+   "start": "10:00",
+   "end": "10:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Gamma",
+   "title": "The Invisible Body: A Live Demonstration",
+   "start": "11:00",
+   "end": "11:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Gamma",
+   "title": "10 Styles of Awakening",
+   "start": "12:00",
+   "end": "12:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Gamma",
+   "title": "Ayurvedic Principles & DIY Herbal Remedy Blend",
+   "start": "13:00",
+   "end": "13:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Gamma",
+   "title": "Messages from Spirit - Mediumship Demonstration",
+   "start": "14:00",
+   "end": "15:30",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Gamma",
+   "title": "Photography as a tool for healing",
+   "start": "16:00",
+   "end": "16:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Gamma",
+   "title": "Understanding Energy Based Medicine",
+   "start": "17:00",
+   "end": "17:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Gamma",
+   "title": "Past Life Regression",
+   "start": "18:00",
+   "end": "18:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Beta",
+   "title": "Healing from Within: A Holistic Journey Through Nutrition & Lifestyle",
+   "start": "10:00",
+   "end": "10:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Beta",
+   "title": "From Burnout to Breakthrough",
+   "start": "11:00",
+   "end": "11:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Beta",
+   "title": "What if your life isn't really your choice?",
+   "start": "12:00",
+   "end": "12:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Beta",
+   "title": "The Map to \"Fight Smarter\" in Relationships",
+   "start": "13:00",
+   "end": "13:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Beta",
+   "title": "Your Body Does Not Have an Expiration Date",
+   "start": "14:00",
+   "end": "15:30",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Beta",
+   "title": "Transform Beliefs and Hidden Wounds",
+   "start": "16:00",
+   "end": "16:50",
+   "lang": "en"
+  },
+  {
+   "day": "Sunday",
+   "room": "Megaron Beta",
+   "title": "SCENAR Therapy & P.E.M.F. Therapy",
+   "start": "17:30",
+   "end": "19:00",
+   "lang": "en"
+  }
+ ]
+}

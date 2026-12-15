@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "q": "How much does a festival ticket cost?",
+      "a": "One ticket gives you entry for one day and you can join as many classes and lectures as you like that day. Ticket prices for each event are shown in the Key facts box on the event page. For the MBS Wellbeing Day 2027: EUR 25 online pre-sale, EUR 30 at the door, children under 10 free.",
+      "note": "Current site says EUR 15 in the FAQ but EUR 25/30 on the Wellbeing Day page - MBS to confirm."
+    },
+    {
+      "q": "Is a festival ticket valid for both days?",
+      "a": "No, each ticket is only valid for the day purchased."
+    },
+    {
+      "q": "Do I have to prebook a spot for one of the yoga classes?",
+      "a": "No, just be in the designated room 5-10 minutes before the class's scheduled time."
+    },
+    {
+      "q": "Can we reserve our spot in a class?",
+      "a": "No. Please be at the room at least 10 minutes before and arrive at the venue at least 30 minutes earlier. It takes some time to park, walk, wait in the queue and find your way to the classroom."
+    },
+    {
+      "q": "Do you provide yoga mats?",
+      "a": "No, please bring your own yoga mat or towel."
+    },
+    {
+      "q": "Is there parking?",
+      "a": "There is a parking area for visitors at the St Raphael Resort in Limassol, and you may find other parking spots around the area. If you plan to spend a lot of time with us, we recommend parking further away and walking a little, to save spots for older people, families and people with disabilities. You can also arrange to come in groups to save even more spots and energy!"
+    },
+    {
+      "q": "Do you teach yoga?",
+      "a": "MBS Cyprus creates events throughout the year. During those events, yoga classes are taught throughout the day by experienced teachers and instructors."
+    },
+    {
+      "q": "Is there accommodation at the venue?",
+      "a": "The MBS Wellbeing Festival in Limassol is hosted at St Raphael Resort, where you can rent a room."
+    },
+    {
+      "q": "Do you make accommodation bookings?",
+      "a": "Unfortunately not, you will need to contact the hotel directly. Mention that you are an MBS participant or visitor to benefit from the offer."
+    },
+    {
+      "q": "Where can I buy my ticket?",
+      "a": "Online, from the Book button on each event page, or at the festival entrance where door sales are offered. Come early to avoid waiting in the queue."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Please see our Cancellation & Refund Policy. Each event page also shows a short cancellation summary next to the Book button."
+    },
+    {
+      "q": "Are there healthy food options?",
+      "a": "Yes, a variety of nutritious and healthy food and drink options are provided at the venue's lobby by our hosts from the St Raphael Resort."
+    }
+  ]
+}

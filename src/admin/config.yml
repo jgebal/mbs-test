@@ -1,0 +1,194 @@
+# Decap CMS configuration for the MBS Cyprus prototype.
+# Local mode: run "npm run dev", then open http://localhost:8080/admin/
+# Edits are saved straight into the files of this repository (src/...).
+local_backend: true
+backend:
+  name: git-gateway   # used only on a real host; ignored in local mode
+  branch: main
+site_url: http://localhost:8080
+display_url: http://localhost:8080
+media_folder: src/assets/img/uploads
+public_folder: /assets/img/uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: events
+    label: Events
+    label_singular: Event
+    description: "Every festival, day festival, retreat, journey, workshop and talk. Past events move to the archive automatically - you never need to delete them."
+    folder: src/events
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{start}} - {{title}} ({{booking.status}})"
+    sortable_fields: [start, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Category, name: category, widget: select, options: [Festival, Day festival, Retreat, Travel, Workshop, Talk] }
+      - { label: "Show on homepage", name: featured, widget: boolean, default: false, required: false }
+      - { label: "Start date", name: start, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true }
+      - { label: "End date (same as start for one-day events)", name: end, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true }
+      - { label: "Times (e.g. Sat 10:30-20:00)", name: times, widget: string, required: false }
+      - { label: "Times - to confirm (internal note shown in yellow)", name: times_note, widget: string, required: false }
+      - label: Venue
+        name: venue
+        widget: object
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: "Town / area", name: area, widget: string, required: false }
+          - { label: Address, name: address, widget: string, required: false }
+          - { label: "Map link", name: map, widget: string, required: false }
+      - { label: Photo, name: image, widget: image, required: false }
+      - { label: "Photo description (alt text) - required if there is a photo", name: image_alt, widget: string, required: false }
+      - { label: "Short summary (1-2 sentences, used on cards)", name: summary, widget: text }
+      - label: Booking
+        name: booking
+        widget: object
+        fields:
+          - label: Status
+            name: status
+            widget: select
+            options:
+              - { label: "On sale - show Book buttons", value: on_sale }
+              - { label: "Coming soon - show Notify me", value: coming_soon }
+              - { label: "Register interest / ask a question", value: enquire }
+              - { label: "Free - no booking needed", value: free }
+              - { label: "Sold out", value: sold_out }
+          - { label: "Message above the button", name: message, widget: string, required: false }
+      - label: Prices
+        name: prices
+        widget: list
+        required: false
+        summary: "{{fields.label}} - EUR {{fields.amount}}"
+        fields:
+          - { label: "Option name", name: label, widget: string }
+          - { label: "Price in EUR (all fees included)", name: amount, widget: number, value_type: float }
+          - { label: "Deposit in EUR (optional)", name: deposit, widget: number, value_type: float, required: false }
+          - { label: "Note (e.g. early bird until...)", name: note, widget: string, required: false }
+      - { label: "Price note", name: price_note, widget: text, required: false }
+      - { label: "Deposit and balance note", name: deposit_note, widget: text, required: false }
+      - { label: "What's included", name: included, widget: list, required: false }
+      - { label: "Not included", name: not_included, widget: list, required: false }
+      - { label: "Cancellation summary (shown next to Book)", name: cancellation, widget: text, required: false }
+      - label: Facilitators
+        name: facilitators
+        widget: list
+        required: false
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: "Short bio", name: bio, widget: text }
+      - { label: "Description", name: body, widget: markdown }
+
+  - name: shop
+    label: Shop products
+    label_singular: Product
+    folder: src/shop
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: "Order in the shop", name: order, widget: number, value_type: int }
+      - { label: Category, name: category, widget: string }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Photo, name: image, widget: image, required: false }
+      - { label: "Photo description (alt text)", name: image_alt, widget: string, required: false }
+      - label: Options
+        name: options
+        widget: list
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: "Price in EUR", name: amount, widget: number, value_type: float }
+      - { label: Note, name: note, widget: text, required: false }
+      - { label: Description, name: body, widget: markdown }
+
+  - name: pages
+    label: Pages
+    files:
+      - { label: "Our story", name: about, file: src/about/index.md, fields: [{ label: Title, name: title, widget: string }, { label: Lead, name: lead, widget: string }, { label: Body, name: body, widget: markdown }] }
+      - { label: "Get involved", name: get_involved, file: src/get-involved.md, fields: [{ label: Title, name: title, widget: string }, { label: Lead, name: lead, widget: string }, { label: Body, name: body, widget: markdown }] }
+      - { label: "Terms & Conditions", name: terms, file: src/terms.md, fields: [{ label: Title, name: title, widget: string }, { label: "Still a draft", name: draft, widget: boolean }, { label: Body, name: body, widget: markdown }] }
+      - { label: "Cancellation & Refund Policy", name: refund, file: src/refund-policy.md, fields: [{ label: Title, name: title, widget: string }, { label: "Still a draft", name: draft, widget: boolean }, { label: Body, name: body, widget: markdown }] }
+      - { label: "Privacy & Cookies", name: privacy, file: src/privacy.md, fields: [{ label: Title, name: title, widget: string }, { label: "Still a draft", name: draft, widget: boolean }, { label: Body, name: body, widget: markdown }] }
+
+  - name: settings
+    label: Site settings
+    files:
+      - label: "Company, contact and payment details"
+        name: site
+        file: src/_data/site.json
+        fields:
+          - { label: "Site name", name: name, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - label: Company
+            name: company
+            widget: object
+            fields:
+              - { label: "Legal name", name: legalName, widget: string }
+              - { label: "Registration number", name: registration, widget: string }
+              - { label: "VAT number", name: vat, widget: string }
+              - { label: "Registered address", name: address, widget: string }
+          - label: Contact
+            name: contact
+            widget: object
+            fields:
+              - { label: Phone, name: phone, widget: string }
+              - { label: "Phone (digits only, for links)", name: phoneHref, widget: string }
+              - { label: Email, name: email, widget: string }
+              - { label: "WhatsApp link", name: whatsapp, widget: string }
+              - { label: "Office hours", name: hours, widget: string }
+          - { label: "Short name", name: shortName, widget: string }
+          - { label: "Website address", name: url, widget: string }
+          - { label: "Default language", name: defaultLang, widget: string }
+          - { label: "Legal pages last updated", name: legalUpdated, widget: string }
+          - { label: "Prototype notice (remove for launch)", name: prototypeNotice, widget: string, required: false }
+          - label: Languages
+            name: languages
+            widget: list
+            fields:
+              - { label: Code, name: code, widget: string }
+              - { label: Label, name: label, widget: string }
+              - { label: "Short label", name: short, widget: string }
+              - { label: "Live", name: active, widget: boolean }
+              - { label: Note, name: note, widget: string, required: false }
+          - label: "Social media"
+            name: social
+            widget: list
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Link, name: url, widget: string }
+          - label: Payments
+            name: payments
+            widget: object
+            fields:
+              - { label: "Online methods", name: online, widget: list }
+              - { label: "Offline methods", name: offline, widget: list }
+              - { label: IBAN, name: iban, widget: string }
+              - { label: BIC, name: bic, widget: string }
+              - { label: "QuickPay number", name: quickpay, widget: string }
+      - label: FAQ
+        name: faq
+        file: src/_data/faq.json
+        fields:
+          - label: Questions
+            name: items
+            widget: list
+            fields:
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: text }
+              - { label: "Internal note - to confirm (optional)", name: note, widget: string, required: false }
+      - label: Team
+        name: team
+        file: src/_data/team.json
+        fields:
+          - label: People
+            name: items
+            widget: list
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Roles, name: roles, widget: list }
+              - { label: Email, name: email, widget: string, required: false }

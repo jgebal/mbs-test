@@ -1,0 +1,1 @@
+{ "layout": "layouts/product.njk", "permalink": "/shop/{{ page.fileSlug }}/" }

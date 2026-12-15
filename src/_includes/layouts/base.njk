@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ lang or site.defaultLang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ description or summary or site.tagline }}">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+  {% for s in scripts %}<script src="{{ s }}" defer></script>{% endfor %}
+</head>
+<body data-build-date="{{ buildDate }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="prototype-notice" role="note">{{ site.prototypeNotice }}</div>
+  {% include "partials/header.njk" %}
+  <main id="main" tabindex="-1">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+  {% include "partials/cookie-banner.njk" %}
+</body>
+</html>

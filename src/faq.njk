@@ -1,0 +1,16 @@
+---
+layout: layouts/page.njk
+title: Frequently asked questions
+lead: Quick answers about tickets, classes, parking and accommodation.
+permalink: /faq/
+---
+<div class="faq">
+{% for f in faq.items %}
+  <details>
+    <summary>{{ f.q }}</summary>
+    <p>{{ f.a }}</p>
+    {% if f.note %}<p class="to-confirm">To confirm: {{ f.note }}</p>{% endif %}
+  </details>
+{% endfor %}
+</div>
+<p>Any other questions? Call us on {{ site.contact.phone }} or email {{ site.contact.email }} - or use the <a href="/contact/">contact form</a>.</p>

@@ -1,0 +1,25 @@
+{%- set ev = item -%}
+<article class="event-card" data-end="{{ ev.data.end | iso }}" data-category="{{ ev.data.category }}" data-status="{{ ev.data.booking.status }}">
+  <a class="card-link" href="{{ ev.url }}">
+    {% if ev.data.image and (ev.data.image | imageExists) %}
+      <img src="{{ ev.data.image }}" alt="{{ ev.data.image_alt }}" loading="lazy">
+    {% else %}
+      <div class="card-placeholder" aria-hidden="true"><span>{{ ev.data.category }}</span></div>
+    {% endif %}
+    <div class="card-body">
+      <p class="card-meta"><span class="tag">{{ ev.data.category }}</span> {{ ev.data.start | dateRange(ev.data.end) }}</p>
+      <h3 class="card-title">{{ ev.data.title }}</h3>
+      {% if ev.data.venue %}<p class="card-venue">{{ ev.data.venue.name }}{% if ev.data.venue.area %}, {{ ev.data.venue.area }}{% endif %}</p>{% endif %}
+      {% if not cardPast %}
+      <p class="card-price">
+        {% set mp = ev.data.prices | minPrice %}
+        {% if ev.data.booking.status == "on_sale" %}<strong>Book now</strong>{% if mp !== null %} - from {{ mp | eur }}{% endif %}
+        {% elif ev.data.booking.status == "coming_soon" %}Tickets opening soon{% if mp !== null and mp > 0 %} - from {{ mp | eur }}{% endif %}
+        {% elif ev.data.booking.status == "enquire" %}Register your interest
+        {% elif ev.data.booking.status == "free" %}Free entry
+        {% elif ev.data.booking.status == "sold_out" %}Sold out{% endif %}
+      </p>
+      {% endif %}
+    </div>
+  </a>
+</article>

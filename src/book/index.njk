@@ -1,0 +1,66 @@
+---
+layout: layouts/base.njk
+title: Checkout
+description: Book your place (prototype checkout, nothing is charged).
+permalink: /book/
+scripts: ["/assets/js/catalog.js", "/assets/js/checkout.js"]
+---
+<div class="container section narrow checkout" data-checkout>
+  <h1>Checkout</h1>
+  <p class="mock-callout"><strong>Prototype checkout.</strong> This page only simulates a payment. No card data, personal data or money leaves your browser.</p>
+
+  <noscript><p>The checkout needs JavaScript. You can also book by phone on {{ site.contact.phone }}.</p></noscript>
+
+  <section class="card" aria-labelledby="sum-title">
+    <h2 id="sum-title">1. Your order</h2>
+    <div data-order-summary><p>Choose an event or product first: <a href="/whats-on/#book-now">events you can book</a> or the <a href="/shop/">shop</a>.</p></div>
+  </section>
+
+  <form class="card" data-checkout-form hidden novalidate>
+    <h2>2. Your details</h2>
+    <label for="co-name">Full name</label>
+    <input id="co-name" name="name" required autocomplete="name">
+    <label for="co-email">Email</label>
+    <input id="co-email" name="email" type="email" required autocomplete="email">
+    <label for="co-phone">Mobile (optional - only for urgent changes)</label>
+    <input id="co-phone" name="phone" type="tel" autocomplete="tel">
+    <div data-diet-field hidden>
+      <label for="co-diet">Dietary needs or allergies (optional)</label>
+      <input id="co-diet" name="diet">
+      <p class="small">Only shared with the venue kitchen and deleted after the event.</p>
+    </div>
+
+    <h2>3. Payment</h2>
+    <fieldset class="pay-methods">
+      <legend>How would you like to pay?</legend>
+      <label class="radio"><input type="radio" name="method" value="card" checked> Card (Visa, Mastercard)</label>
+      <label class="radio"><input type="radio" name="method" value="applepay"> Apple Pay</label>
+      <label class="radio"><input type="radio" name="method" value="googlepay"> Google Pay</label>
+      <label class="radio"><input type="radio" name="method" value="paypal"> PayPal</label>
+      <label class="radio"><input type="radio" name="method" value="revolut"> Revolut Pay</label>
+      <label class="radio" data-klarna hidden><input type="radio" name="method" value="klarna"> Klarna - pay later (orders over EUR 200)</label>
+      <label class="radio"><input type="radio" name="method" value="bank"> Bank transfer (IBAN shown after booking)</label>
+      <label class="radio"><input type="radio" name="method" value="quickpay"> QuickPay (Bank of Cyprus, by mobile number)</label>
+    </fieldset>
+
+    <div class="pay-panel" data-pay-panel="card">
+      <p class="small">Test fields only. Do not enter real card details - use 4242 4242 4242 4242.</p>
+      <label for="co-card">Card number (demo)</label>
+      <input id="co-card" name="card" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242">
+      <div class="row2">
+        <div><label for="co-exp">Expiry (demo)</label><input id="co-exp" name="exp" autocomplete="off" placeholder="12/30"></div>
+        <div><label for="co-cvc">CVC (demo)</label><input id="co-cvc" name="cvc" autocomplete="off" placeholder="123"></div>
+      </div>
+    </div>
+    <div class="pay-panel" data-pay-panel="bank" hidden><p>After you confirm, we show our IBAN and your booking reference. Your place is held for 3 days while we wait for the transfer.</p></div>
+    <div class="pay-panel" data-pay-panel="quickpay" hidden><p>After you confirm, send the amount by QuickPay to {{ site.payments.quickpay }} with your booking reference.</p></div>
+    <div class="pay-panel" data-pay-panel="wallet" hidden><p>In the live site a secure payment window from the provider opens here.</p></div>
+
+    <label class="checkbox"><input type="checkbox" name="terms" required> I have read the <a href="/terms/">Terms & Conditions</a> and the <a href="/refund-policy/">Cancellation & Refund Policy</a>.</label>
+    <label class="checkbox"><input type="checkbox" name="news"> Keep me updated about MBS events (optional).</label>
+
+    <p class="total-line">Total to pay now: <strong data-total>EUR 0</strong></p>
+    <p class="form-error" data-form-error role="alert" hidden></p>
+    <button class="btn btn-primary btn-block" type="submit" data-pay-button>Confirm and pay (demo)</button>
+  </form>
+</div>

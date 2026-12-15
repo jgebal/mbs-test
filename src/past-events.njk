@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+title: Past events
+description: Archive of MBS Cyprus events, festivals, retreats and journeys.
+permalink: /past-events/
+---
+<div class="container section">
+  <header class="page-header">
+    <h1>Past events</h1>
+    <p class="lead">A look back at MBS festivals, retreats, journeys and workshops. Looking for something new? See <a href="/whats-on/">what's on</a>.</p>
+  </header>
+  <div class="search-box" data-archive-search hidden>
+    <label for="archive-q">Search the archive</label>
+    <input id="archive-q" type="search" placeholder="e.g. Reiki, Tochni, Thailand">
+  </div>
+  {% set cardPast = true %}
+  {% for yearGroup in collections.pastEvents | groupByYear %}
+  <section class="year-group" data-year-group>
+    <h2>{{ yearGroup[0] }}</h2>
+    <div class="card-grid" data-past-list>
+      {% for item in yearGroup[1] %}{% include "partials/event-card.njk" %}{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <p class="empty-note" data-archive-empty hidden>No past events match your search.</p>
+</div>

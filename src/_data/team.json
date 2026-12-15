@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "name": "Marilena Angelides",
+      "roles": [
+        "Director of MBS Cyprus",
+        "Holistic Business Mentor",
+        "MBS Travel Leader"
+      ],
+      "email": "marlen@mbscyprus.com"
+    },
+    {
+      "name": "Emi Pieridou",
+      "roles": [
+        "MBS Client Services"
+      ],
+      "email": "emi@mbscyprus.com"
+    },
+    {
+      "name": "Alexander Vasiliou",
+      "roles": [
+        "MBS Presentations Coordinator",
+        "MBS Events Planning"
+      ],
+      "email": "alex@mbscyprus.com"
+    },
+    {
+      "name": "Vicky Christou",
+      "roles": [
+        "MBS Social Media and Communications",
+        "MBS Photographer"
+      ],
+      "email": "cvicky@mbscyprus.com"
+    },
+    {
+      "name": "Christina Lefkati",
+      "roles": [
+        "MBS Client Services and Event Planning"
+      ],
+      "email": ""
+    }
+  ]
+}

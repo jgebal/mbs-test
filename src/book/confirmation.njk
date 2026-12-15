@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+title: Booking confirmed
+permalink: /book/confirmation/
+scripts: ["/assets/js/catalog.js", "/assets/js/checkout.js"]
+---
+<div class="container section narrow" data-confirmation>
+  <h1>Thank you - your booking is confirmed</h1>
+  <p class="mock-callout"><strong>Prototype.</strong> No payment was taken and no email was sent. Below is what you would see and receive.</p>
+  <div data-confirmation-body><p>No booking found in this browser. <a href="/whats-on/">See what's on</a>.</p></div>
+  <section class="email-preview" data-email-preview hidden aria-labelledby="email-title">
+    <h2 id="email-title">Confirmation email (preview)</h2>
+    <div class="email-frame" data-email-body></div>
+  </section>
+</div>

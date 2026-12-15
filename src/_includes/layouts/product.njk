@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+---
+<article class="container section narrow product">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>{{ title }}</span></nav>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ summary }}</p>
+  {% if image and (image | imageExists) %}<img class="event-image" src="{{ image }}" alt="{{ image_alt }}" width="300" height="300">{% endif %}
+  <div class="prose">{{ content | safe }}</div>
+  <form class="card buy-box" action="/book/" method="get">
+    <input type="hidden" name="product" value="{{ page.fileSlug }}">
+    <fieldset>
+      <legend>Choose an option</legend>
+      {% for o in options %}
+      <label class="radio"><input type="radio" name="option" value="{{ loop.index0 }}" {% if loop.first %}checked{% endif %}> {{ o.label }} - <strong>{{ o.amount | eur }}</strong></label>
+      {% endfor %}
+    </fieldset>
+    {% if note %}<p class="small">{{ note }}</p>{% endif %}
+    <button class="btn btn-primary" type="submit">Continue to checkout</button>
+    <p class="small">Prices include all fees. See our <a href="/terms/">Terms</a> and <a href="/refund-policy/">Refund Policy</a>.</p>
+  </form>
+</article>

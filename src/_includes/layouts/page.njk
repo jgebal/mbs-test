@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+---
+<article class="page container narrow">
+  <header class="page-header">
+    {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+    {% if draft %}<p class="draft-flag"><strong>DRAFT</strong> - prepared for review by MBS Cyprus and their legal adviser. Text in [square brackets] must be completed. Last updated {{ site.legalUpdated | longDate }}.</p>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>

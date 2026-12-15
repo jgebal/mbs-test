@@ -1,0 +1,32 @@
+---
+layout: layouts/page.njk
+title: Contact us
+lead: We would love to hear from you.
+permalink: /contact/
+---
+<div class="contact-grid">
+  <div>
+    <h2>Talk to us</h2>
+    <p><strong>Phone:</strong> {{ site.contact.phone }}<br>
+       <strong>Email:</strong> {{ site.contact.email }}<br>
+       <strong>WhatsApp:</strong> <a href="{{ site.contact.whatsapp | ext }}">Message us on WhatsApp</a><br>
+       <strong>Facebook:</strong> <a href="{{ site.social[0].url | ext }}">Send us a message</a></p>
+    <h2>Office hours</h2>
+    <p class="to-confirm">{{ site.contact.hours }}</p>
+    <h2>Company details</h2>
+    <p>{{ site.company.legalName }}<br>{{ site.company.registration }}<br>{{ site.company.vat }}<br>{{ site.company.address }}</p>
+  </div>
+  <form class="mock-form card" data-mock-form="Contact form" action="/" method="get">
+    <h2>Send a message</h2>
+    <label for="c-name">Your name</label>
+    <input id="c-name" name="name" required autocomplete="name">
+    <label for="c-email">Email</label>
+    <input id="c-email" name="email" type="email" required autocomplete="email">
+    <label for="c-phone">Phone (optional)</label>
+    <input id="c-phone" name="phone" type="tel" autocomplete="tel">
+    <label for="c-msg">Your question</label>
+    <textarea id="c-msg" name="message" rows="5" required></textarea>
+    <button class="btn btn-primary" type="submit">Send message</button>
+    <p class="small">We reply within 2 working days. We only use your details to answer you - see <a href="/privacy/">Privacy & Cookies</a>.</p>
+  </form>
+</div>

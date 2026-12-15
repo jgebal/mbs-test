@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+title: MBS Wellbeing Festival
+description: The next Mind, Body & Spirit Wellbeing Festival in Cyprus.
+permalink: /festival/
+---
+{%- set fests = collections.upcomingEvents | where("category", "Festival") -%}
+{%- set f = fests[0] -%}
+<div class="container section narrow">
+  <header class="page-header">
+    <p class="eyebrow">The MBS Wellbeing Festival</p>
+    <h1>{% if f %}{{ f.data.title }}{% else %}The MBS Wellbeing Festival{% endif %}</h1>
+    {% if f %}<p class="lead">{{ f.data.start | dateRange(f.data.end) }} &middot; {{ f.data.venue.name }}, {{ f.data.venue.area }}</p>{% endif %}
+  </header>
+  {% if f %}
+    {% if f.data.image and (f.data.image | imageExists) %}<img class="event-image" src="{{ f.data.image }}" alt="{{ f.data.image_alt }}">{% endif %}
+    <p>{{ f.data.summary }}</p>
+    <p><a class="btn btn-primary" href="{{ f.url }}">Dates, tickets and details</a> {% if f.data.timetable %}<a class="btn btn-ghost" href="{{ f.url }}timetable/">Timetable</a>{% endif %}</p>
+  {% else %}
+    <p>The dates of the next festival will be announced soon. <a href="/whats-on/">See what's on</a>.</p>
+  {% endif %}
+  <h2>Previous festivals</h2>
+  <ul>
+    {% for e in collections.pastEvents | where("category", "Festival") %}<li><a href="{{ e.url }}">{{ e.data.title }}</a> - {{ e.data.start | dateRange(e.data.end) }}</li>{% endfor %}
+  </ul>
+</div>
