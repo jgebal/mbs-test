@@ -12,7 +12,7 @@
   <script src="/assets/js/site.js" defer></script>
   {% for s in scripts %}<script src="{{ s }}" defer></script>{% endfor %}
 </head>
-<body data-build-date="{{ buildDate }}">
+<body data-build-date="{{ buildDate }}" data-base="{{ basePath }}">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="prototype-notice" role="note">{{ site.prototypeNotice }}</div>
   {% include "partials/header.njk" %}

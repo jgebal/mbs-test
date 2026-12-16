@@ -11,7 +11,16 @@ eleventyExcludeFromCollections: true
   <title>MBS Cyprus - Content editor</title>
 </head>
 <body>
+{% if isDemo %}
+  <main style="font-family: sans-serif; max-width: 40rem; margin: 3rem auto; line-height: 1.6">
+    <h1>Content editor</h1>
+    <p>This is the public demo of the MBS Cyprus prototype. The staff editor (Decap CMS) runs locally in this prototype: clone the repository, run <code>npm install</code> and <code>npm run dev</code>, then open <code>http://localhost:8080/admin/</code>.</p>
+    <p>In production the editor would sign in with GitHub through a small login service (see docs/proposal-v1.0.md).</p>
+    <p><a href="/">Back to the site</a></p>
+  </main>
+{% else %}
   <!-- Decap CMS, served locally from this repository (no CDN). Run "npm run dev" and open /admin/ -->
   <script src="/admin/vendor/decap-cms.js"></script>
+{% endif %}
 </body>
 </html>

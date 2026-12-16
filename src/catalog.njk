@@ -5,6 +5,7 @@ eleventyExcludeFromCollections: true
 // Generated at build time from the CMS content. Used by the mocked checkout.
 window.MBS_CATALOG = {
   buildDate: {{ buildDate | json | safe }},
+  base: {{ basePath | json | safe }},
   payments: {{ site.payments | json | safe }},
   events: {
     {%- for e in collections.events %}

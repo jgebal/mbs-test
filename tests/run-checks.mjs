@@ -318,6 +318,35 @@ check("P1", "Page weight budget (HTML + local CSS/JS/images)", (p, w) => {
   }
 });
 
+check("PAGES", "Sub-path build for GitHub Pages: every link carries the prefix and resolves", (p) => {
+  const prefix = "/mbs-test/";
+  const out = path.join(ROOT, ".cache", "prefixed");
+  fs.rmSync(out, { recursive: true, force: true });
+  execSync(`npx @11ty/eleventy --quiet --output="${out}"`, { env: { ...process.env, PATH_PREFIX: prefix, DEMO: "1" }, stdio: "pipe" });
+  const resolves = (u) => {
+    const clean = decodeURIComponent(u.slice(prefix.length - 1).split("#")[0].split("?")[0]);
+    const f = path.join(out, clean);
+    return (fs.existsSync(f) && fs.statSync(f).isFile()) || fs.existsSync(path.join(f, "index.html"));
+  };
+  for (const f of walk(out, ".html")) {
+    const $ = cheerio.load(fs.readFileSync(f, "utf8"));
+    const where = "/" + path.relative(out, f).replace(/\\/g, "/");
+    $("[href], [src], [action]").each((_, el) => {
+      for (const a of ["href", "src", "action"]) {
+        const v = $(el).attr(a);
+        if (!v || !v.startsWith("/")) continue;
+        if (!v.startsWith(prefix)) p.push(`${where}: ${a}="${v}" lacks the ${prefix} prefix`);
+        else if (!resolves(v)) p.push(`${where}: ${a}="${v}" does not resolve`);
+      }
+    });
+  }
+  const cat = fs.readFileSync(path.join(out, "assets/js/catalog.js"), "utf8");
+  if (!cat.includes('base: "/mbs-test"')) p.push("catalog.js does not carry the base path for the checkout");
+  const admin = fs.readFileSync(path.join(out, "admin/index.html"), "utf8");
+  if (/decap-cms\.js/.test(admin)) p.push("demo build still loads the local-only editor");
+  fs.rmSync(out, { recursive: true, force: true });
+});
+
 check("CMS", "Decap CMS is configured and served locally", (p) => {
   const cfg = path.join(SITE, "admin/config.yml");
   if (!fs.existsSync(cfg)) p.push("admin/config.yml missing");

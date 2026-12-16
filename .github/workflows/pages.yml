@@ -1,0 +1,55 @@
+# Builds the prototype, runs all self-checks, and publishes it to GitHub Pages.
+# Enable once: repository Settings > Pages > Build and deployment > Source: "GitHub Actions".
+name: Demo on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Daily rebuild at 01:17 UTC (03:17 Cyprus time in winter) so that events
+    # whose end date has passed move from "upcoming" lists to the archive.
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Self-checks (build + structure + behaviour)
+        run: npm test
+        env:
+          TZ: Asia/Nicosia
+      - name: Build the demo for the project sub-path
+        run: npx @11ty/eleventy --quiet
+        env:
+          TZ: Asia/Nicosia
+          PATH_PREFIX: /${{ github.event.repository.name }}/
+          DEMO: "1"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

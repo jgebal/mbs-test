@@ -98,3 +98,28 @@ editor, add a photo and its description to any event.
 
 Eleventy 3 (static site generator), Decap CMS 3 (editor, vendored in `src/admin/vendor`, MIT
 licence), plain HTML/CSS/JavaScript with no framework. Tests use cheerio, gray-matter and jsdom.
+
+## Public demo on GitHub Pages
+
+The workflow `.github/workflows/pages.yml` builds the site, runs `npm test`, and publishes the
+demo to GitHub Pages. It only publishes when every check passes.
+
+One-time setup on GitHub:
+1. Repository **Settings > Pages > Build and deployment > Source**: choose **GitHub Actions**.
+   (Pages for a private repository needs a paid plan such as GitHub Pro; the published demo
+   itself is public.)
+2. Push to `main`, or run the workflow from the **Actions** tab ("Demo on GitHub Pages" > Run workflow).
+
+The demo is published at `https://<owner>.github.io/<repository>/`, for this repository
+`https://jgebal.github.io/mbs-test/`.
+
+How it works:
+- The demo is built with `PATH_PREFIX=/<repository>/` so all links work under the sub-path,
+  and with `DEMO=1`, which replaces the local-only editor at `/admin/` with a short notice.
+- The workflow also runs **every day at 01:17 UTC**, so events whose end date has passed move to
+  *Past events* without anyone touching the site. (GitHub may pause scheduled workflows in
+  repositories with no activity for 60 days; re-enable it from the Actions tab.)
+- Pages are marked `noindex`, so search engines should not list the demo.
+
+Build the demo locally: `PATH_PREFIX=/mbs-test/ DEMO=1 npx eleventy` (on Windows PowerShell:
+`$env:PATH_PREFIX="/mbs-test/"; $env:DEMO="1"; npx eleventy`).

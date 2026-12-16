@@ -1,6 +1,7 @@
 // Eleventy configuration for the MBS Cyprus prototype.
 // Plain JavaScript, no plugins needed. See README.md for how to run it.
 import fs from "node:fs";
+import { HtmlBasePlugin } from "@11ty/eleventy";
 import path from "node:path";
 
 const TZ = "Asia/Nicosia";
@@ -29,6 +30,15 @@ const fmt = (opts) => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...opt
 export default function (eleventyConfig) {
   const today = todayISO();
   eleventyConfig.addGlobalData("buildDate", today);
+
+  // Hosting under a sub-path (e.g. GitHub Pages project site /mbs-test/):
+  //   PATH_PREFIX=/mbs-test/ npx eleventy
+  // The HTML Base plugin rewrites all root-relative links in the HTML output.
+  const pathPrefix = process.env.PATH_PREFIX || "/";
+  eleventyConfig.addGlobalData("basePath", pathPrefix.replace(/\/$/, ""));
+  // DEMO=1 marks a public demo build (the local-only editor is replaced by a notice).
+  eleventyConfig.addGlobalData("isDemo", process.env.DEMO === "1");
+  eleventyConfig.addPlugin(HtmlBasePlugin);
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/admin/vendor": "admin/vendor" });
@@ -100,6 +110,7 @@ export default function (eleventyConfig) {
   });
 
   return {
+    pathPrefix,
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",

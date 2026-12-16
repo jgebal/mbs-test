@@ -8,6 +8,8 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function eur(n) { n = Number(n); return "EUR " + (Number.isInteger(n) ? n : n.toFixed(2)); }
   function $(sel) { return doc.querySelector(sel); }
+  var BASE = C.base || "";
+  function u(path) { return BASE + path; }
   function field(form, n) { return form.querySelector("[name=\"" + n + "\"]"); }
 
   // ---- Checkout page -------------------------------------------------------
@@ -40,9 +42,9 @@
       }
       rows += "<tr><td>Fees</td><td>EUR 0 (included)</td></tr></tbody></table>";
       if (item.depositNote) rows += "<p class='small'>" + esc(item.depositNote) + "</p>";
-      if (item.cancellation) rows += "<p class='small'><strong>Cancellation:</strong> " + esc(item.cancellation) + " <a href='/refund-policy/'>Full policy</a></p>";
+      if (item.cancellation) rows += "<p class='small'><strong>Cancellation:</strong> " + esc(item.cancellation) + " <a href='" + u("/refund-policy/") + "'>Full policy</a></p>";
       if (item.note) rows += "<p class='small'>" + esc(item.note) + "</p>";
-      rows += "<p><a href='" + esc(item.url) + "'>Change selection</a></p>";
+      rows += "<p><a href='" + esc(u(item.url)) + "'>Change selection</a></p>";
       $("[data-order-summary]").innerHTML = rows;
       var form = $("[data-checkout-form]");
       form.hidden = false;
@@ -78,7 +80,7 @@
                       status: (method === "bank" || method === "quickpay") ? "awaiting_payment" : "paid" };
         try { sessionStorage.setItem("mbs-last-order", JSON.stringify(order)); } catch (x) {}
         field(form, "card").value = ""; field(form, "cvc").value = "";
-        location.href = "/book/confirmation/";
+        location.href = u("/book/confirmation/");
       });
     }
   }
