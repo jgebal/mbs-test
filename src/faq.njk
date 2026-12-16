@@ -1,16 +1,18 @@
 ---
 layout: layouts/page.njk
-title: Frequently asked questions
-lead: Quick answers about tickets, classes, parking and accommodation.
-permalink: /faq/
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '' if lang == 'en' else '/' + lang }}/faq/"
+eleventyComputed:
+  title: "{{ 'faq.title' | t(lang) }}"
+  lead: "{{ 'faq.lead' | t(lang) }}"
 ---
 <div class="faq">
 {% for f in faq.items %}
   <details>
-    <summary>{{ f.q }}</summary>
-    <p>{{ f.a }}</p>
-    {% if f.note %}<p class="to-confirm">To confirm: {{ f.note }}</p>{% endif %}
+    <summary>{{ f.q | pick(lang) }}</summary>
+    <p>{{ f.a | pick(lang) }}</p>
+    {% if f.note %}<p class="to-confirm">{{ "common.toConfirm" | t(lang) }}: {{ f.note | pick(lang) }}</p>{% endif %}
   </details>
 {% endfor %}
 </div>
-<p>Any other questions? Call us on {{ site.contact.phone }} or email {{ site.contact.email }} - or use the <a href="/contact/">contact form</a>.</p>
+<p>{{ "faq.more" | t(lang) | replace("{phone}", site.contact.phone) | replace("{email}", site.contact.email) | safe }}</p>

@@ -1,13 +1,6 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="container section narrow article">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/journal/">Journal</a></nav>
-  <p class="eyebrow">Journal &middot; {{ page.date | longDate }}</p>
-  <h1>{{ title }}</h1>
-  {% set aImg = image | bestImage %}
-  {% if aImg %}<img class="event-image" src="{{ aImg }}" alt="{{ image_alt }}">{% endif %}
-  <div class="prose">{{ content | safe }}</div>
-  {% if author %}<p class="article-author">Written by {{ author }}</p>{% endif %}
-  <p><a href="/journal/">More from the journal</a></p>
-</article>
+{%- set d = collections.journal | bySlug(page.fileSlug) | journalData("en") -%}
+{%- set bodyHtml = content -%}
+{% include "partials/article-body.njk" %}

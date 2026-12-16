@@ -1,24 +1,24 @@
-{%- set ev = item -%}
-<article class="event-card" data-end="{{ ev.data.end | iso }}" data-category="{{ ev.data.category }}" data-status="{{ ev.data.booking.status }}">
-  <a class="card-link" href="{{ ev.url }}">
-    {% set cardImg = ev.data.image | bestImage(ev.data.image_fallback) %}
+{%- set d = item | eventData(lang) -%}
+<article class="event-card" data-end="{{ d.end | iso }}" data-category="{{ d.category }}" data-status="{{ d.booking.status }}">
+  <a class="card-link" href="{{ item.url }}">
+    {% set cardImg = d.image | bestImage(d.image_fallback) %}
     {% if cardImg %}
-      <img src="{{ cardImg }}" alt="{{ ev.data.image_alt }}" loading="lazy">
+      <img src="{{ cardImg }}" alt="{{ d.image_alt }}" loading="lazy">
     {% else %}
-      <div class="card-placeholder" aria-hidden="true"><span>{{ ev.data.category }}</span></div>
+      <div class="card-placeholder" aria-hidden="true"><span>{{ ('cat.' + d.category) | t(lang) }}</span></div>
     {% endif %}
     <div class="card-body">
-      <p class="card-meta"><span class="tag">{{ ev.data.category }}</span> {{ ev.data.start | dateRange(ev.data.end) }}</p>
-      <h3 class="card-title">{{ ev.data.title }}</h3>
-      {% if ev.data.venue %}<p class="card-venue">{{ ev.data.venue.name }}{% if ev.data.venue.area %}, {{ ev.data.venue.area }}{% endif %}</p>{% endif %}
+      <p class="card-meta"><span class="tag">{{ ('cat.' + d.category) | t(lang) }}</span> {{ d.start | dateRange(d.end, lang) }}</p>
+      <h3 class="card-title"{% if lang != "en" and not d.translated %} lang="en"{% endif %}>{{ d.title }}</h3>
+      {% if d.venue %}<p class="card-venue">{{ d.venue.name }}{% if d.venue.area %}, {{ d.venue.area }}{% endif %}</p>{% endif %}
       {% if not cardPast %}
       <p class="card-price">
-        {% set mp = ev.data.prices | minPrice %}
-        {% if ev.data.booking.status == "on_sale" %}<strong>Book now</strong>{% if mp !== null %} - from {{ mp | eur }}{% endif %}
-        {% elif ev.data.booking.status == "coming_soon" %}Tickets opening soon{% if mp !== null and mp > 0 %} - from {{ mp | eur }}{% endif %}
-        {% elif ev.data.booking.status == "enquire" %}Register your interest
-        {% elif ev.data.booking.status == "free" %}Free entry
-        {% elif ev.data.booking.status == "sold_out" %}Sold out{% endif %}
+        {% set mp = d.prices | minPrice %}
+        {% if d.booking.status == "on_sale" %}<strong>{{ "card.bookNow" | t(lang) }}</strong>{% if mp !== null %} - {{ "card.from" | t(lang) }} {{ mp | eur }}{% endif %}
+        {% elif d.booking.status == "coming_soon" %}{{ "card.soon" | t(lang) }}{% if mp !== null and mp > 0 %} - {{ "card.from" | t(lang) }} {{ mp | eur }}{% endif %}
+        {% elif d.booking.status == "enquire" %}{{ "card.interest" | t(lang) }}
+        {% elif d.booking.status == "free" %}{{ "card.free" | t(lang) }}
+        {% elif d.booking.status == "sold_out" %}{{ "card.soldOut" | t(lang) }}{% endif %}
       </p>
       {% endif %}
     </div>

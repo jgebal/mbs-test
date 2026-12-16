@@ -3,38 +3,38 @@
     <section>
       <h2 class="footer-title">{{ site.name }}</h2>
       <p>{{ site.company.legalName }}<br>{{ site.company.registration }}<br>{{ site.company.address }}</p>
-      <p>Tel: <a href="/contact/">{{ site.contact.phone }}</a><br>Email: <a href="/contact/">{{ site.contact.email }}</a><br>{{ site.contact.hours }}</p>
+      <p>{{ "footer.tel" | t(lang) }}: <a href="/contact/">{{ site.contact.phone }}</a><br>Email: <a href="/contact/">{{ site.contact.email }}</a><br>{{ site.contact.hours }}</p>
     </section>
     <section>
-      <h2 class="footer-title">Explore</h2>
+      <h2 class="footer-title">{{ "footer.explore" | t(lang) }}</h2>
       <ul class="plain">
-        <li><a href="/whats-on/">What's on</a></li>
-        <li><a href="/past-events/">Past events</a></li>
-        {% for item in navigation.about %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}
+        <li><a href="/whats-on/">{{ "nav.whatson" | t(lang) }}</a></li>
+        <li><a href="/past-events/">{{ "nav.past" | t(lang) }}</a></li>
+        {% for item in navigation.about %}<li><a href="{{ item.url }}">{{ item.key | t(lang) }}</a></li>{% endfor %}
       </ul>
     </section>
     <section>
-      <h2 class="footer-title">Good to know</h2>
+      <h2 class="footer-title">{{ "footer.goodToKnow" | t(lang) }}</h2>
       <ul class="plain">
-        {% for item in navigation.legal %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}
-        <li><button type="button" class="link-button" data-open-cookie-settings>Cookie settings</button></li>
+        {% for item in navigation.legal %}<li><a href="{{ item.url }}">{{ item.key | t(lang) }}</a></li>{% endfor %}
+        <li><button type="button" class="link-button" data-open-cookie-settings>{{ "cookie.settingsLink" | t(lang) }}</button></li>
       </ul>
-      <p class="pay-logos" aria-label="Accepted payment methods">We accept: {{ site.payments.online | join(", ") }}, bank transfer and QuickPay.</p>
+      <p class="pay-logos">{{ "footer.weAccept" | t(lang) }}</p>
     </section>
     <section>
-      <h2 class="footer-title">Stay updated</h2>
-      <form class="mock-form newsletter" data-mock-form="Newsletter sign-up" action="/" method="get">
-        <label for="nl-name">Name</label>
+      <h2 class="footer-title">{{ "footer.stayUpdated" | t(lang) }}</h2>
+      <form class="mock-form newsletter" data-mock-form="{{ 'form.newsletter' | t(lang) }}" action="/" method="get">
+        <label for="nl-name">{{ "form.name" | t(lang) }}</label>
         <input id="nl-name" name="name" autocomplete="name">
-        <label for="nl-email">Email</label>
+        <label for="nl-email">{{ "form.email" | t(lang) }}</label>
         <input id="nl-email" name="email" type="email" autocomplete="email" required>
-        <button class="btn btn-secondary" type="submit">Subscribe</button>
-        <p class="small">You can unsubscribe at any time. See our <a href="/privacy/">Privacy & Cookies</a> page.</p>
+        <button class="btn btn-secondary" type="submit">{{ "footer.subscribe" | t(lang) }}</button>
+        <p class="small">{{ "footer.unsubscribe" | t(lang) | safe }}</p>
       </form>
       <ul class="plain social">
         {% for s in site.social %}<li><a href="{{ s.url | ext }}">{{ s.name }}</a></li>{% endfor %}
       </ul>
     </section>
   </div>
-  <p class="container small copyright">&copy; {{ buildDate | year }} {{ site.name }}. Prototype built with Eleventy. Website content &copy; MBS Cyprus.</p>
+  <p class="container small copyright">&copy; {{ buildDate | year }} {{ site.name }}. {{ "footer.copyright" | t(lang) | safe }}</p>
 </footer>

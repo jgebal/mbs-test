@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+lang: el
+pagination:
+  data: collections.journal
+  size: 1
+  alias: item
+permalink: "/el/journal/{{ item.fileSlug }}/"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ (item | journalData('el')).title }}"
+---
+{%- set d = item | journalData("el") -%}
+{%- set bodyHtml = d.bodyHtml -%}
+{% include "partials/article-body.njk" %}

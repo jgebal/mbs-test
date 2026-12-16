@@ -1,19 +1,22 @@
 ---
 layout: layouts/page.njk
-title: Journal
-lead: Stories, interviews and insights from the MBS community.
-permalink: /journal/
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '' if lang == 'en' else '/' + lang }}/journal/"
+eleventyComputed:
+  title: "{{ 'nav.journal' | t(lang) }}"
+  lead: "{{ 'journal.lead' | t(lang) }}"
 ---
+{% if lang != "en" %}<p class="lang-note">{{ "journal.indexNote" | t(lang) }}</p>{% endif %}
 <div class="card-grid">
-  {% for j in collections.journal | reverse %}
+  {% for j in collections.journal | reverse %}{% set jd = j | journalData(lang) %}
   <article class="event-card">
     <a class="card-link" href="{{ j.url }}">
-      {% set jImg = j.data.image | bestImage %}
-      {% if jImg %}<img src="{{ jImg }}" alt="{{ j.data.image_alt }}" loading="lazy">{% else %}<div class="card-placeholder" aria-hidden="true"><span>Journal</span></div>{% endif %}
+      {% set jImg = jd.image | bestImage %}
+      {% if jImg %}<img src="{{ jImg }}" alt="{{ jd.image_alt }}" loading="lazy">{% else %}<div class="card-placeholder" aria-hidden="true"><span>{{ "nav.journal" | t(lang) }}</span></div>{% endif %}
       <div class="card-body">
-        <p class="card-meta">{{ j.date | longDate }}</p>
-        <h2 class="card-title">{{ j.data.title }}</h2>
-        <p class="card-venue">{{ j.data.teaser }}</p>
+        <p class="card-meta">{{ j.date | longDate(lang) }}</p>
+        <h2 class="card-title">{{ jd.title }}</h2>
+        <p class="card-venue">{{ jd.teaser }}</p>
       </div>
     </a>
   </article>

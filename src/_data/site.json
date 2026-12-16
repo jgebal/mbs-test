@@ -5,8 +5,18 @@
   "url": "https://mbscyprus.com",
   "defaultLang": "en",
   "languages": [
-    { "code": "en", "label": "English", "short": "EN", "active": true },
-    { "code": "el", "label": "Ελληνικά", "short": "EL", "active": false, "note": "Greek version coming soon" }
+    {
+      "code": "en",
+      "label": "English",
+      "short": "EN",
+      "active": true
+    },
+    {
+      "code": "el",
+      "label": "Ελληνικά",
+      "short": "EL",
+      "active": true
+    }
   ],
   "company": {
     "legalName": "[Legal entity name - to be confirmed by MBS]",
@@ -22,13 +32,32 @@
     "hours": "[Office hours, e.g. Mon-Fri 10:00-17:00 - to be confirmed]"
   },
   "social": [
-    { "name": "Facebook", "url": "https://www.facebook.com/mindbodyspiritcyprus/" },
-    { "name": "Instagram", "url": "https://www.instagram.com/mindbodyspiritcyprus/" },
-    { "name": "YouTube", "url": "https://www.youtube.com/channel/UCjeAoW74xk3ztrIk0VrarPw" }
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/mindbodyspiritcyprus/"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/mindbodyspiritcyprus/"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/channel/UCjeAoW74xk3ztrIk0VrarPw"
+    }
   ],
   "payments": {
-    "online": ["Card (Visa, Mastercard)", "Apple Pay", "Google Pay", "PayPal", "Revolut Pay"],
-    "offline": ["Bank transfer (IBAN shown after booking)", "QuickPay to +357 96 382333", "Card or cash at the door, where stated"],
+    "online": [
+      "Card (Visa, Mastercard)",
+      "Apple Pay",
+      "Google Pay",
+      "PayPal",
+      "Revolut Pay"
+    ],
+    "offline": [
+      "Bank transfer (IBAN shown after booking)",
+      "QuickPay to +357 96 382333",
+      "Card or cash at the door, where stated"
+    ],
     "iban": "CY00 0000 0000 0000 0000 0000 0000 (DEMO - not a real account)",
     "bic": "DEMOCY2N",
     "quickpay": "+357 96 382333"

@@ -123,6 +123,36 @@ function load(page, url, { session = {}, local = {}, buildDate } = {}) {
   ok(vis.length >= 1 && vis.every((c) => c.getAttribute("data-category") === "Travel"), "Category filter shows only matching events");
 }
 
+// 9. Greek version: checkout, confirmation email and forms speak Greek and stay under /el/
+{
+  const { w, d } = load("el/book/index.html", "http://localhost/el/book/?event=traditional-tantra-retreat-2027&option=1");
+  const sum = d.querySelector("[data-order-summary]").textContent;
+  ok(/Retreat Παραδοσιακής Τάντρα/.test(sum) && /Μόνο συμμετοχή/.test(sum), "Greek checkout shows the Greek event title and option");
+  ok(/Προκαταβολή τώρα\s*EUR 150/.test(sum) && /Υπόλοιπο, πληρωτέο αργότερα\s*EUR 150/.test(sum), "Greek checkout shows the same deposit and balance as English");
+  ok([...d.querySelectorAll("[data-order-summary] a")].pop().getAttribute("href") === "/el/events/traditional-tantra-retreat-2027/", "Greek checkout links back to the Greek event page");
+  const f = d.querySelector("[data-checkout-form]");
+  const F = (n) => f.querySelector(`[name="${n}"]`);
+  F("name").value = "Μαρία Δοκιμή"; F("email").value = "maria@example.com"; F("terms").checked = true; F("card").value = "1111";
+  f.dispatchEvent(new w.Event("submit", { cancelable: true }));
+  ok(/δοκιμαστική κάρτα/.test(d.querySelector("[data-form-error]").textContent), "Greek checkout shows Greek error messages");
+  F("card").value = "4242 4242 4242 4242";
+  try { f.dispatchEvent(new w.Event("submit", { cancelable: true })); } catch (e) {}
+  const order = JSON.parse(w.sessionStorage.getItem("mbs-last-order") || "null");
+  ok(order && order.lang === "el" && order.item.payNow === 150, "Greek booking creates the same simulated order, marked as Greek");
+  const c = load("el/book/confirmation/index.html", "http://localhost/el/book/confirmation/", { session: { "mbs-last-order": JSON.stringify(order) } });
+  const mail = c.d.querySelector("[data-email-body]").textContent;
+  ok(/Αγαπητή\/έ Μαρία/.test(mail) && /Η ομάδα του MBS/.test(mail) && mail.includes(order.ref), "Greek confirmation email preview is in Greek");
+}
+{
+  const { w, d } = load("el/contact/index.html", "http://localhost/el/contact/");
+  const f = d.querySelector("form[data-mock-form]");
+  f.querySelector("#c-name").value = "Μαρία"; f.querySelector("#c-email").value = "m@example.com"; f.querySelector("#c-msg").value = "Γεια";
+  f.dispatchEvent(new w.Event("submit", { cancelable: true }));
+  ok(/δεν στάλθηκε τίποτα/.test(f.querySelector(".mock-result").textContent), "Greek contact form shows a Greek confirmation and sends nothing");
+  ok(d.getElementById("cookie-banner").textContent.includes("Απόρριψη όλων"), "Greek cookie banner offers 'Reject all' in Greek");
+  ok(d.querySelector('.lang-switch a[hreflang="en"]').getAttribute("href") === "/contact/", "Language switcher on a Greek page links to the English counterpart");
+}
+
 console.log("\nBehaviour tests\n" + out.join("\n") + `\n\n${out.length} behaviour tests, ${out.length - failed} passed, ${failed} failed.`);
 fs.appendFileSync(path.join(process.cwd(), "test-report.txt"), "\nBehaviour tests\n" + out.join("\n") + "\n");
 process.exit(failed ? 1 : 0);

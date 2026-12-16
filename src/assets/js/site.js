@@ -10,6 +10,9 @@
     if (real > today) today = real;
   } catch (e) {}
 
+  var LANG = doc.documentElement.lang || "en";
+  var I = window.MBS_I18N || {};
+  function T(k) { return (I[LANG] && I[LANG][k]) || (I.en && I.en[k]) || k; }
   function $all(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
   function store(key, val) { try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; } }
 
@@ -128,7 +131,7 @@
       var box = doc.createElement("div");
       box.className = "mock-result"; box.setAttribute("role", "status");
       var p = doc.createElement("p");
-      p.innerHTML = "<strong>Thank you!</strong> In the live site this would be sent to the MBS team (" + form.getAttribute("data-mock-form").replace(/[<>&]/g, "") + "). Prototype: nothing was sent.";
+      p.innerHTML = "<strong>" + T("formThanks") + "</strong> " + T("formSent").replace("{form}", form.getAttribute("data-mock-form").replace(/[<>&]/g, ""));
       var pre = doc.createElement("pre"); pre.textContent = lines.join("\n");
       box.appendChild(p); box.appendChild(pre);
       form.appendChild(box);

@@ -1,0 +1,167 @@
+{#- Event page body. Expects: d (event data merged for `lang`), bodyHtml, lang. -#}
+{%- set past = (d.end | iso) < buildDate -%}
+{%- set slug = d.slug -%}
+<article class="event container" data-end="{{ d.end | iso }}" data-event-page>
+  <nav class="breadcrumbs" aria-label="{{ 'a11y.breadcrumb' | t(lang) }}"><a href="/">{{ "nav.home" | t(lang) }}</a> / {% if past %}<a href="/past-events/">{{ "nav.past" | t(lang) }}</a>{% else %}<a href="/whats-on/">{{ "nav.whatson" | t(lang) }}</a>{% endif %} / <span>{{ ('cat.' + d.category) | t(lang) }}</span></nav>
+
+  <div class="ended-banner" data-ended-banner {% if not past %}hidden{% endif %} role="status">
+    <strong>{{ "event.ended" | t(lang) }}</strong> {{ "event.tookPlace" | t(lang) }} {{ d.start | dateRange(d.end, lang) }}. {{ "event.endedLinks" | t(lang) | safe }}
+  </div>
+
+  <header class="event-header">
+    <p class="eyebrow">{{ ('cat.' + d.category) | t(lang) }}</p>
+    <h1{% if lang != "en" and not d.translated %} lang="en"{% endif %}>{{ d.title }}</h1>
+    <p class="event-subtitle">{{ d.start | dateRange(d.end, lang) }}{% if d.venue %} &middot; {{ d.venue.name }}{% if d.venue.area %}, {{ d.venue.area }}{% endif %}{% endif %}</p>
+  </header>
+
+  <div class="event-layout">
+    <div class="event-main">
+      {% set heroImg = d.image | bestImage(d.image_fallback) %}
+      {% if heroImg %}<img class="event-image" src="{{ heroImg }}" alt="{{ d.image_alt }}">{% endif %}
+      {% if d.summary %}<p class="lead">{{ d.summary }}</p>{% endif %}
+      {% if d.archive_only %}
+      <div class="prose"><p>{{ "event.archiveBody" | t(lang) }}</p></div>
+      {% else %}
+      {% if lang != "en" and d.bodyLang == "en" %}<p class="lang-note">{{ "event.bodyInEnglish" | t(lang) }}</p>{% endif %}
+      <div class="prose"{% if lang != "en" and d.bodyLang == "en" %} lang="en"{% endif %}>
+        {{ bodyHtml | safe }}
+      </div>
+      {% endif %}
+
+      {% if d.facilitators %}
+      <section class="facilitators">
+        <h2>{{ "event.whoYouMeet" | t(lang) }}</h2>
+        {% for f in d.facilitators %}
+          <div class="person"><h3>{{ f.name }}</h3><p>{{ f.bio }}</p></div>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if d.venue_map %}
+      <section class="venue-info">
+        <h2>{{ "event.gettingThere" | t(lang) }}</h2>
+        <p>{{ "event.gettingThereText" | t(lang) | safe }}</p>
+        {% set mapImg = "/assets/img/live/festival-venue-map.webp" | bestImage %}
+        {% if mapImg %}<figure><img src="{{ mapImg }}" alt="{{ 'img.map' | t(lang) }}" loading="lazy"><figcaption class="small">{{ "img.mapCaption" | t(lang) }}</figcaption></figure>{% endif %}
+      </section>
+      {% endif %}
+
+      {% if d.has_timetable and not past %}
+      <p><a class="btn btn-secondary" href="/events/{{ slug }}/timetable/">{{ "event.seeTimetable" | t(lang) }}</a></p>
+      {% endif %}
+
+      {% if d.travel_testimonials %}
+      <section class="testimonials compact">
+        <h2>{{ "event.travellersSay" | t(lang) }}</h2>
+        {% if lang != "en" %}<p class="small">{{ "common.quotesOriginal" | t(lang) }}</p>{% endif %}
+        {% for tq in travelTestimonials %}
+          <blockquote lang="en"><p>{{ tq.quote }}</p><footer>{{ tq.name }}</footer></blockquote>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      <section class="event-help">
+        <h2>{{ "event.questions" | t(lang) }}</h2>
+        <p>{{ "event.questionsText" | t(lang) | replace("{phone}", site.contact.phone) | replace("{email}", site.contact.email) | safe }}</p>
+      </section>
+    </div>
+
+    <aside class="key-facts" aria-labelledby="kf-title" data-key-facts>
+      <h2 id="kf-title">{{ "kf.title" | t(lang) }}</h2>
+      {%- set mp = d.prices | minPrice -%}
+      {%- set deps = [] -%}{%- for p in d.prices %}{% if p.deposit %}{% set deps = (deps.push(p.deposit), deps) %}{% endif %}{% endfor -%}
+      <p class="kf-summary">{{ d.start | dateRange(d.end, lang) }}{% if d.venue %}<br>{{ d.venue.name }}{% if d.venue.area %}, {{ d.venue.area }}{% endif %}{% endif %}
+        {% if mp !== null %}<br><strong>{% if mp == 0 and d.prices.length > 1 %}{{ "kf.fromFree" | t(lang) }}{% else %}{{ "card.from" | t(lang) | capitalize }} {{ mp | eur }}{% endif %}</strong>{% if deps.length %} &middot; {{ "kf.depositFrom" | t(lang) }} {{ (deps | sort)[0] | eur }}{% endif %}{% elif d.booking.status == "free" %}<br><strong>{{ "card.free" | t(lang) }}</strong>{% endif %}</p>
+      <div class="booking-box booking-top" data-booking-box {% if past %}hidden{% endif %}>
+        {% if d.booking.message %}<p>{{ d.booking.message }}</p>{% endif %}
+        {% if d.booking.status == "on_sale" %}
+          {% for p in d.prices %}
+            <a class="btn btn-primary btn-block" href="/book/?event={{ slug }}&amp;option={{ loop.index0 }}">{{ "kf.book" | t(lang) }}: {{ p.label }}{% if p.deposit %} - {{ "kf.deposit" | t(lang) }} {{ p.deposit | eur }}{% else %} - {{ p.amount | eur }}{% endif %}</a>
+          {% endfor %}
+          <p class="small">{{ "kf.agree" | t(lang) | safe }}</p>
+        {% elif d.booking.status == "coming_soon" %}
+          <form class="mock-form" data-mock-form="{{ 'form.notify' | t(lang) }}: {{ d.title }}" action="/" method="get">
+            <label for="notify-email">{{ "form.yourEmail" | t(lang) }}</label>
+            <input id="notify-email" name="email" type="email" required autocomplete="email">
+            <button class="btn btn-primary btn-block" type="submit">{{ "kf.notifyMe" | t(lang) }}</button>
+          </form>
+        {% elif d.booking.status == "enquire" %}
+          <form class="mock-form" data-mock-form="{{ 'form.interest' | t(lang) }}: {{ d.title }}" action="/" method="get">
+            <label for="int-name">{{ "form.name" | t(lang) }}</label>
+            <input id="int-name" name="name" required autocomplete="name">
+            <label for="int-email">{{ "form.email" | t(lang) }}</label>
+            <input id="int-email" name="email" type="email" required autocomplete="email">
+            <label for="int-q">{{ "form.questionOptional" | t(lang) }}</label>
+            <textarea id="int-q" name="question" rows="3"></textarea>
+            <button class="btn btn-primary btn-block" type="submit">{{ "kf.registerInterest" | t(lang) }}</button>
+          </form>
+        {% elif d.booking.status == "free" %}
+          <p><strong>{{ "kf.freeNoBooking" | t(lang) }}</strong></p>
+          <a class="btn btn-secondary btn-block" href="/shop/support-the-mbs-movement/">{{ "kf.support" | t(lang) }}</a>
+        {% elif d.booking.status == "sold_out" %}
+          <p>{{ "kf.soldOut" | t(lang) | safe }}</p>
+        {% endif %}
+      </div>
+      <details class="kf-details" open>
+        <summary>{{ "kf.allDetails" | t(lang) }}</summary>
+        <dl>
+          <dt>{{ "kf.when" | t(lang) }}</dt>
+          <dd>{{ d.start | dateRange(d.end, lang) }}{% if d.times %}<br>{{ d.times }}{% endif %}
+            {% if d.times_note %}<br><span class="to-confirm">{{ "common.toConfirm" | t(lang) }}: {{ d.times_note }}</span>{% endif %}</dd>
+          {% if d.venue %}
+          <dt>{{ "kf.where" | t(lang) }}</dt>
+          <dd>{{ d.venue.name }}{% if d.venue.area %}, {{ d.venue.area }}{% endif %}
+            {% if d.venue.address %}<br><span class="small">{{ d.venue.address }}</span>{% endif %}
+            {% if d.venue.map %}<br><a href="{{ d.venue.map | ext }}">{{ "kf.directions" | t(lang) }}</a>{% endif %}
+            {% if d.venue_tbc %}<br><span class="to-confirm">{{ "common.toConfirm" | t(lang) }}: {{ "kf.venue" | t(lang) }}</span>{% endif %}</dd>
+          {% endif %}
+          <dt>{{ "kf.price" | t(lang) }}</dt>
+          <dd>
+            {% if d.prices.length %}
+            <ul class="price-list">
+              {% for p in d.prices %}
+                <li><span>{{ p.label }}</span> <strong>{% if p.amount == 0 %}{{ "kf.freeShort" | t(lang) }}{% else %}{{ p.amount | eur }}{% endif %}</strong>
+                  {% if p.deposit %}<br><span class="small">{{ "kf.deposit" | t(lang) | capitalize }} {{ p.deposit | eur }}, {{ "kf.balance" | t(lang) }} {{ (p.amount - p.deposit) | eur }}</span>{% endif %}
+                  {% if p.note %}<br><span class="small">{{ p.note }}</span>{% endif %}</li>
+              {% endfor %}
+            </ul>
+            <p class="small">{{ "kf.allFees" | t(lang) }}</p>
+            {% elif d.booking.status == "free" %}{{ "card.free" | t(lang) }}
+            {% else %}<span class="to-confirm">{{ "kf.priceNotPublished" | t(lang) }}</span>{% endif %}
+            {% if d.price_note %}<p class="small">{{ d.price_note }}</p>{% endif %}
+            {% if d.deposit_note %}<p class="small">{{ d.deposit_note }}</p>{% endif %}
+          </dd>
+          {% if d.included %}
+          <dt>{{ "kf.included" | t(lang) }}</dt>
+          <dd><ul class="tick-list">{% for i in d.included %}<li>{{ i }}</li>{% endfor %}</ul></dd>
+          {% endif %}
+          {% if d.not_included %}
+          <dt>{{ "kf.notIncluded" | t(lang) }}</dt>
+          <dd><ul class="cross-list">{% for i in d.not_included %}<li>{{ i }}</li>{% endfor %}</ul></dd>
+          {% endif %}
+          {% if not past %}
+          <dt>{{ "kf.howToPay" | t(lang) }}</dt>
+          <dd>{{ "kf.howToPayText" | t(lang) }}</dd>
+          {% endif %}
+          <dt>{{ "kf.cancellation" | t(lang) }}</dt>
+          <dd>{{ d.cancellation or ("kf.seePolicy" | t(lang)) }} <a href="/refund-policy/">{{ "kf.fullPolicy" | t(lang) }}</a></dd>
+        </dl>
+      </details>
+    </aside>
+  </div>
+
+  {% if d.show_gallery %}{% set galleryTitle = "gallery.festivals" | t(lang) %}{% include "partials/gallery.njk" %}{% endif %}
+
+  {% set related = collections.upcomingEvents | where("category", d.category) %}
+  {% if related.length > 1 or past %}
+  <section class="related" data-related>
+    <h2>{% if past %}{{ "event.whatsNext" | t(lang) }}{% else %}{{ "event.alsoLike" | t(lang) }}{% endif %}</h2>
+    <div class="card-grid">
+      {% set shown = 0 %}
+      {% for item in (related if related.length else collections.upcomingEvents) %}
+        {% if item.fileSlug != slug and shown < 3 %}{% set shown = shown + 1 %}{% include "partials/event-card.njk" %}{% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</article>

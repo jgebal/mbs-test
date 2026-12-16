@@ -1,17 +1,17 @@
 <div class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" hidden>
   <div class="container">
-    <h2 id="cookie-title">Your privacy</h2>
-    <p id="cookie-text">We use essential cookies to make this site work. With your permission we would also use analytics cookies to understand how the site is used. Nothing optional is loaded until you choose.</p>
+    <h2 id="cookie-title">{{ "cookie.title" | t(lang) }}</h2>
+    <p id="cookie-text">{{ "cookie.text" | t(lang) }}</p>
     <div class="cookie-actions">
-      <button type="button" class="btn btn-primary" data-consent="all">Accept all</button>
-      <button type="button" class="btn btn-primary" data-consent="none">Reject all</button>
-      <button type="button" class="btn btn-ghost" data-consent="settings" aria-expanded="false" aria-controls="cookie-settings">Settings</button>
+      <button type="button" class="btn btn-primary" data-consent="all">{{ "cookie.acceptAll" | t(lang) }}</button>
+      <button type="button" class="btn btn-primary" data-consent="none">{{ "cookie.rejectAll" | t(lang) }}</button>
+      <button type="button" class="btn btn-ghost" data-consent="settings" aria-expanded="false" aria-controls="cookie-settings">{{ "cookie.settings" | t(lang) }}</button>
     </div>
     <div id="cookie-settings" class="cookie-settings" hidden>
-      <label><input type="checkbox" checked disabled> Essential (always on)</label>
-      <label><input type="checkbox" id="consent-analytics"> Analytics</label>
-      <label><input type="checkbox" id="consent-marketing"> Marketing</label>
-      <button type="button" class="btn btn-secondary" data-consent="save">Save my choices</button>
+      <label><input type="checkbox" checked disabled> {{ "cookie.essential" | t(lang) }}</label>
+      <label><input type="checkbox" id="consent-analytics"> {{ "cookie.analytics" | t(lang) }}</label>
+      <label><input type="checkbox" id="consent-marketing"> {{ "cookie.marketing" | t(lang) }}</label>
+      <button type="button" class="btn btn-secondary" data-consent="save">{{ "cookie.save" | t(lang) }}</button>
     </div>
   </div>
 </div>

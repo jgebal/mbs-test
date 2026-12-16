@@ -1,0 +1,11 @@
+<article class="container section narrow article">
+  <nav class="breadcrumbs" aria-label="{{ 'a11y.breadcrumb' | t(lang) }}"><a href="/">{{ "nav.home" | t(lang) }}</a> / <a href="/journal/">{{ "nav.journal" | t(lang) }}</a></nav>
+  <p class="eyebrow">{{ "nav.journal" | t(lang) }} &middot; {{ d.date | longDate(lang) }}</p>
+  <h1>{{ d.title }}</h1>
+  {% set aImg = d.image | bestImage %}
+  {% if aImg %}<img class="event-image" src="{{ aImg }}" alt="{{ d.image_alt }}">{% endif %}
+  {% if lang != "en" and d.bodyLang == "en" %}<p class="lang-note">{{ "journal.inEnglish" | t(lang) }}</p>{% endif %}
+  <div class="prose"{% if lang != "en" and d.bodyLang == "en" %} lang="en"{% endif %}>{{ bodyHtml | safe }}</div>
+  {% if d.author %}<p class="article-author">{{ "journal.writtenBy" | t(lang) }} {{ d.author }}</p>{% endif %}
+  <p><a href="/journal/">{{ "journal.more" | t(lang) }}</a></p>
+</article>

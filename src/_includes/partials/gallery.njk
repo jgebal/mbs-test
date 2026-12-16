@@ -6,14 +6,14 @@
   {%- if src | imageExists -%}{%- set shots = (shots.push(src), shots) -%}{%- endif -%}
 {%- endfor -%}
 {%- if shots.length -%}
-<section class="container section gallery-section" aria-labelledby="gallery-title-{{ page.fileSlug or 'home' }}">
+<section class="container section gallery-section" aria-labelledby="gallery-title">
   <div class="section-head">
-    <h2 id="gallery-title-{{ page.fileSlug or 'home' }}">{{ galleryTitle or "Snapshots from previous MBS events" }}</h2>
-    {% if galleryLimit and shots.length > galleryLimit %}<a href="/events/the-mind-body-spirit-wellbeing-festival-2027/#gallery-title-the-mind-body-spirit-wellbeing-festival-2027">See more photos</a>{% endif %}
+    <h2 id="gallery-title">{{ galleryTitle or ("gallery.default" | t(lang)) }}</h2>
+    {% if galleryLimit and shots.length > galleryLimit %}<a href="/events/the-mind-body-spirit-wellbeing-festival-2027/#gallery-title">{{ "gallery.more" | t(lang) }}</a>{% endif %}
   </div>
   <ul class="gallery">
     {% for src in shots %}{% if not galleryLimit or loop.index <= galleryLimit %}
-    <li><img src="{{ src }}" alt="Visitors and practitioners at a previous MBS Wellbeing Festival, photo {{ loop.index }}" loading="lazy"></li>
+    <li><img src="{{ src }}" alt="{{ 'img.gallery' | t(lang) }} {{ loop.index }}" loading="lazy"></li>
     {% endif %}{% endfor %}
   </ul>
 </section>

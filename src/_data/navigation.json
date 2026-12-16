@@ -1,23 +1,68 @@
 {
   "main": [
-    { "label": "What's on", "url": "/whats-on/" },
-    { "label": "Festival", "url": "/festival/" },
-    { "label": "Retreats & Travel", "url": "/retreats-and-travel/" },
-    { "label": "Shop", "url": "/shop/" },
-    { "label": "About", "url": "/about/" },
-    { "label": "Contact", "url": "/contact/" }
+    {
+      "key": "nav.whatson",
+      "url": "/whats-on/"
+    },
+    {
+      "key": "nav.festival",
+      "url": "/festival/"
+    },
+    {
+      "key": "nav.retreats",
+      "url": "/retreats-and-travel/"
+    },
+    {
+      "key": "nav.shop",
+      "url": "/shop/"
+    },
+    {
+      "key": "nav.about",
+      "url": "/about/"
+    },
+    {
+      "key": "nav.contact",
+      "url": "/contact/"
+    }
   ],
   "about": [
-    { "label": "Our story", "url": "/about/" },
-    { "label": "Team", "url": "/about/team/" },
-    { "label": "Get involved", "url": "/get-involved/" },
-    { "label": "FAQ", "url": "/faq/" },
-    { "label": "Travel & accommodation", "url": "/travel-and-accommodation/" },
-    { "label": "Journal", "url": "/journal/" }
+    {
+      "key": "nav.story",
+      "url": "/about/"
+    },
+    {
+      "key": "nav.team",
+      "url": "/about/team/"
+    },
+    {
+      "key": "nav.involved",
+      "url": "/get-involved/"
+    },
+    {
+      "key": "nav.faq",
+      "url": "/faq/"
+    },
+    {
+      "key": "nav.travel",
+      "url": "/travel-and-accommodation/"
+    },
+    {
+      "key": "nav.journal",
+      "url": "/journal/"
+    }
   ],
   "legal": [
-    { "label": "Terms & Conditions", "url": "/terms/" },
-    { "label": "Cancellation & Refund Policy", "url": "/refund-policy/" },
-    { "label": "Privacy & Cookies", "url": "/privacy/" }
+    {
+      "key": "nav.terms",
+      "url": "/terms/"
+    },
+    {
+      "key": "nav.refund",
+      "url": "/refund-policy/"
+    },
+    {
+      "key": "nav.privacy",
+      "url": "/privacy/"
+    }
   ]
 }

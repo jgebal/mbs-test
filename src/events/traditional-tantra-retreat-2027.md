@@ -37,6 +37,7 @@ not_included:
 cancellation: "Deposits are non-refundable but can be transferred to another MBS course in certain situations. Deposits made through third-party platforms are non-refundable."
 image: /assets/img/live/tantra-retreat-2027.webp
 image_alt: "Traditional Tantra workshop poster"
+venue_tbc: true
 ---
 This is more than a retreat, it is a complete Tantrik process using ancient tools of a spiritual system that is rooted in the science of nature.
 

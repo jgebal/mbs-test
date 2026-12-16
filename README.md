@@ -3,7 +3,7 @@
 A working prototype of the redesigned **mbscyprus.com**, built from the findings in
 [`docs/assessment-v1.0.md`](docs/assessment-v1.0.md) and the plan in
 [`docs/proposal-v1.0.md`](docs/proposal-v1.0.md). How each finding was implemented and
-checked is in [`docs/verification-v1.1.md`](docs/verification-v1.1.md).
+checked is in [`docs/verification-v1.2.md`](docs/verification-v1.2.md).
 
 > **Everything external is mocked.** Payments, emails, forms, maps and social links do not
 > connect to anything. The prototype makes no network requests (enforced by a Content
@@ -62,7 +62,24 @@ Booking status options:
 - **Sold out** - shows a waiting-list note.
 
 Text marked in yellow on the site ("To confirm") is information that MBS still needs to check.
-See the list at the end of `docs/verification-v1.1.md`.
+See the list at the end of `docs/verification-v1.2.md`.
+
+## Languages (English and Greek)
+
+English pages live at `/`, Greek pages at `/el/`. The EN / EL switcher in the header opens the
+same page in the other language.
+
+| What | Where | Notes |
+|---|---|---|
+| Interface texts (menus, buttons, checkout, emails, cookie banner) | `src/_data/i18n.json` | One entry per text, with an `en` and an `el` version. A check fails if a Greek text is missing |
+| Event, shop and journal texts in Greek | `src/translations/el/` (editor: "Events - Greek text", "Shop - Greek text", "Journal - Greek title and teaser") | **Text only.** Dates, prices, deposits and booking status always come from the English entry, so the languages cannot disagree. A check fails if a translation file contains a date or price |
+| Pages in Greek (Our story, Get involved, travel, legal pages) | `src/el/` (editor: "Pages - Greek") | Full Greek pages |
+| FAQ and team roles | `src/_data/faq.json`, `src/_data/team.json` | Each question and answer has `en` and `el` |
+
+If a Greek translation is missing, the page shows the English text with a short note in Greek.
+Journal articles and testimonials are shown in their original language (English), with Greek
+titles and teasers. The Greek text is a **draft translation** and should be reviewed by a native
+speaker before launch; the site says so in the notice bar.
 
 ## Automated self-checks
 

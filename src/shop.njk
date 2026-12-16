@@ -1,22 +1,24 @@
 ---
 layout: layouts/page.njk
-title: Shop
-lead: A small selection of wellbeing products, and a way to support the MBS community.
-permalink: /shop/
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '' if lang == 'en' else '/' + lang }}/shop/"
+eleventyComputed:
+  title: "{{ 'nav.shop' | t(lang) }}"
+  lead: "{{ 'shop.lead' | t(lang) }}"
 ---
 <div class="card-grid">
-{% for p in collections.products %}
+{% for p in collections.products %}{% set pd = p | productData(lang) %}
   <article class="event-card product-card">
     <a class="card-link" href="{{ p.url }}">
-      {% set pImg = p.data.image | bestImage %}{% if pImg %}<img src="{{ pImg }}" alt="{{ p.data.image_alt }}" loading="lazy">
-      {% else %}<div class="card-placeholder" aria-hidden="true"><span>{{ p.data.category }}</span></div>{% endif %}
+      {% set pImg = pd.image | bestImage %}{% if pImg %}<img src="{{ pImg }}" alt="{{ pd.image_alt }}" loading="lazy">
+      {% else %}<div class="card-placeholder" aria-hidden="true"><span>{{ pd.category_label or pd.category }}</span></div>{% endif %}
       <div class="card-body">
-        <p class="card-meta"><span class="tag">{{ p.data.category }}</span></p>
-        <h2 class="card-title">{{ p.data.title }}</h2>
-        <p class="card-price">from {{ p.data.options | minPrice | eur }}</p>
+        <p class="card-meta"><span class="tag">{{ pd.category_label or pd.category }}</span></p>
+        <h2 class="card-title">{{ pd.title }}</h2>
+        <p class="card-price">{{ "card.from" | t(lang) }} {{ pd.options | minPrice | eur }}</p>
       </div>
     </a>
   </article>
 {% endfor %}
 </div>
-<p class="small">Prices include VAT and all fees. Delivery or collection details are confirmed by email after your order.</p>
+<p class="small">{{ "shop.footnote" | t(lang) }}</p>

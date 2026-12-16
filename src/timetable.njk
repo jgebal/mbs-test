@@ -1,34 +1,36 @@
 ---
 layout: layouts/base.njk
-title: Festival timetable
-description: Timetable of the MBS Wellbeing Festival by day and room.
-permalink: /events/the-mind-body-spirit-wellbeing-festival-2027/timetable/
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '' if lang == 'en' else '/' + lang }}/events/the-mind-body-spirit-wellbeing-festival-2027/timetable/"
+eleventyComputed:
+  title: "{{ 'tt.title' | t(lang) }}"
+  description: "{{ 'tt.description' | t(lang) }}"
 ---
 <div class="container section">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/events/the-mind-body-spirit-wellbeing-festival-2027/">Festival 2027</a> / <span>Timetable</span></nav>
+  <nav class="breadcrumbs" aria-label="{{ 'a11y.breadcrumb' | t(lang) }}"><a href="/">{{ "nav.home" | t(lang) }}</a> / <a href="/events/the-mind-body-spirit-wellbeing-festival-2027/">{{ "tt.festival2027" | t(lang) }}</a> / <span>{{ "tt.title" | t(lang) }}</span></nav>
   <header class="page-header">
-    <h1>Festival timetable</h1>
-    <p class="lead">{{ timetable.note }} No booking is needed for classes: please be in the room 5-10 minutes before the start.</p>
+    <h1>{{ "tt.title" | t(lang) }}</h1>
+    <p class="lead">{{ "tt.lead" | t(lang) }}</p>
   </header>
   <div class="filters" data-tt-filters hidden>
-    <span class="filters-label">Day:</span>
-    <button type="button" class="chip" aria-pressed="true" data-tt-day="all">Both days</button>
-    {% for key, label in timetable.days %}<button type="button" class="chip" aria-pressed="false" data-tt-day="{{ key }}">{{ key }}</button>{% endfor %}
-    <label class="inline" for="tt-room">Room:</label>
-    <select id="tt-room" data-tt-room><option value="all">All rooms</option>
+    <span class="filters-label">{{ "tt.day" | t(lang) }}</span>
+    <button type="button" class="chip" aria-pressed="true" data-tt-day="all">{{ "tt.bothDays" | t(lang) }}</button>
+    {% for key, label in timetable.days %}<button type="button" class="chip" aria-pressed="false" data-tt-day="{{ key }}">{{ ("tt." + key) | t(lang) }}</button>{% endfor %}
+    <label class="inline" for="tt-room">{{ "tt.room" | t(lang) }}</label>
+    <select id="tt-room" data-tt-room><option value="all">{{ "tt.allRooms" | t(lang) }}</option>
       {% set rooms = [] %}{% for s in timetable.sessions %}{% if not (s.room in rooms) %}{% set rooms = (rooms.push(s.room), rooms) %}{% endif %}{% endfor %}
       {% for r in rooms %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
     </select>
   </div>
   {% for key, label in timetable.days %}
   <section class="tt-day" data-day="{{ key }}">
-    <h2>{{ label }}</h2>
+    <h2>{{ ("tt.label." + key) | t(lang) }}</h2>
     <table class="timetable">
-      <caption class="visually-hidden">Sessions on {{ label }}</caption>
-      <thead><tr><th scope="col">Time</th><th scope="col">Session</th><th scope="col">Room</th></tr></thead>
+      <caption class="visually-hidden">{{ ("tt.label." + key) | t(lang) }}</caption>
+      <thead><tr><th scope="col">{{ "tt.time" | t(lang) }}</th><th scope="col">{{ "tt.session" | t(lang) }}</th><th scope="col">{{ "tt.room" | t(lang) | replace(":", "") }}</th></tr></thead>
       <tbody>
       {% for s in timetable.sessions | sort(false, false, "start") %}{% if s.day == key %}
-        <tr data-room="{{ s.room }}"><td>{{ s.start }} - {{ s.end }}</td><td{% if s.lang != "en" %} lang="{{ s.lang }}"{% endif %}>{{ s.title }}</td><td>{{ s.room }}</td></tr>
+        <tr data-room="{{ s.room }}"><td>{{ s.start }} - {{ s.end }}</td><td{% if s.lang != lang %} lang="{{ s.lang }}"{% endif %}>{{ s.title }}</td><td translate="no">{{ s.room }}</td></tr>
       {% endif %}{% endfor %}
       </tbody>
     </table>

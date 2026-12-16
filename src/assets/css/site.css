@@ -214,3 +214,7 @@ legend { font-weight: 700; padding: 0 .3rem; }
 .article-author { font-style: italic; color: var(--muted); border-top: 1px solid var(--line); padding-top: .8rem; margin-top: 2rem; }
 .journal-list h3 a { color: inherit; }
 .venue-info figure img, .prose figure img { max-width: 520px; }
+/* Language switcher: show which language is active */
+.lang-switch a { color: var(--muted); padding: .1rem .3rem; border-radius: 4px; }
+.lang-switch a[aria-current="true"] { color: #fff; background: var(--teal-dark); }
+.lang-note { background: var(--bg-soft); border-left: 3px solid var(--teal); padding: .5rem .8rem; font-size: .92rem; }

@@ -1,0 +1,19 @@
+<article class="container section narrow product">
+  <nav class="breadcrumbs" aria-label="{{ 'a11y.breadcrumb' | t(lang) }}"><a href="/">{{ "nav.home" | t(lang) }}</a> / <a href="/shop/">{{ "nav.shop" | t(lang) }}</a> / <span>{{ d.title }}</span></nav>
+  <h1>{{ d.title }}</h1>
+  <p class="lead">{{ d.summary }}</p>
+  {% set pImg = d.image | bestImage %}{% if pImg %}<img class="event-image product-image" src="{{ pImg }}" alt="{{ d.image_alt }}">{% endif %}
+  <div class="prose"{% if lang != "en" and d.bodyLang == "en" %} lang="en"{% endif %}>{{ bodyHtml | safe }}</div>
+  <form class="card buy-box" action="/book/" method="get">
+    <input type="hidden" name="product" value="{{ d.slug }}">
+    <fieldset>
+      <legend>{{ "shop.chooseOption" | t(lang) }}</legend>
+      {% for o in d.options %}
+      <label class="radio"><input type="radio" name="option" value="{{ loop.index0 }}" {% if loop.first %}checked{% endif %}> {{ o.label }} - <strong>{{ o.amount | eur }}</strong></label>
+      {% endfor %}
+    </fieldset>
+    {% if d.note %}<p class="small">{{ d.note }}</p>{% endif %}
+    <button class="btn btn-primary" type="submit">{{ "shop.continue" | t(lang) }}</button>
+    <p class="small">{{ "shop.feesTerms" | t(lang) | safe }}</p>
+  </form>
+</article>

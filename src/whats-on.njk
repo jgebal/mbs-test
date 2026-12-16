@@ -1,17 +1,19 @@
 ---
 layout: layouts/base.njk
-title: What's on
-description: All upcoming MBS Cyprus festivals, retreats, travel and workshops.
-permalink: /whats-on/
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '' if lang == 'en' else '/' + lang }}/whats-on/"
+eleventyComputed:
+  title: "{{ 'nav.whatson' | t(lang) }}"
+  description: "{{ 'whatson.description' | t(lang) }}"
 ---
 <div class="container section">
   <header class="page-header">
-    <h1>What's on</h1>
-    <p class="lead">All upcoming MBS events. Past events move to the <a href="/past-events/">archive</a> automatically.</p>
+    <h1>{{ "nav.whatson" | t(lang) }}</h1>
+    <p class="lead">{{ "whatson.lead" | t(lang) | safe }}</p>
   </header>
 
   <section id="book-now" class="book-now" aria-labelledby="book-now-title">
-    <h2 id="book-now-title">Book now</h2>
+    <h2 id="book-now-title">{{ "card.bookNow" | t(lang) }}</h2>
     {% set bookable = [] %}
     {% for e in collections.upcomingEvents %}{% if e.data.booking.status == "on_sale" %}{% set bookable = (bookable.push(e), bookable) %}{% endif %}{% endfor %}
     {% if bookable.length %}
@@ -19,20 +21,20 @@ permalink: /whats-on/
         {% for item in bookable %}{% include "partials/event-card.njk" %}{% endfor %}
       </div>
     {% else %}
-      <p>Nothing is on sale right this moment. Tickets for the events below open soon - use "Notify me" on the event page.</p>
+      <p>{{ "whatson.nothingOnSale" | t(lang) }}</p>
     {% endif %}
   </section>
 
   <section aria-labelledby="all-upcoming">
-    <h2 id="all-upcoming">All upcoming events</h2>
+    <h2 id="all-upcoming">{{ "whatson.all" | t(lang) }}</h2>
     <div class="filters" data-filters hidden>
-      <span class="filters-label">Show:</span>
-      <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+      <span class="filters-label">{{ "whatson.show" | t(lang) }}</span>
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">{{ "whatson.allChip" | t(lang) }}</button>
       {% for c in ["Festival", "Day festival", "Retreat", "Travel", "Workshop", "Talk"] %}
-      <button type="button" class="chip" aria-pressed="false" data-filter="{{ c }}">{{ c }}</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="{{ c }}">{{ ('cat.' + c) | t(lang) }}</button>
       {% endfor %}
     </div>
-    {% for g in collections.upcomingEvents | groupByMonth %}
+    {% for g in collections.upcomingEvents | groupByMonth(lang) %}
     <section class="month-group" data-month-group>
       <h3 class="month-title">{{ g.label }}</h3>
       <div class="card-grid" data-upcoming-list>
@@ -40,6 +42,6 @@ permalink: /whats-on/
       </div>
     </section>
     {% endfor %}
-    <p class="empty-note" data-empty-note hidden>No upcoming events match. <a href="/past-events/">Browse past events</a>.</p>
+    <p class="empty-note" data-empty-note hidden>{{ "whatson.empty" | t(lang) | safe }}</p>
   </section>
 </div>

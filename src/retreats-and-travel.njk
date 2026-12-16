@@ -1,21 +1,24 @@
 ---
 layout: layouts/base.njk
-title: Retreats & Travel
-description: Upcoming MBS retreats and MBS Travels journeys.
-permalink: /retreats-and-travel/
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '' if lang == 'en' else '/' + lang }}/retreats-and-travel/"
+eleventyComputed:
+  title: "{{ 'nav.retreats' | t(lang) }}"
+  description: "{{ 'retreats.description' | t(lang) }}"
 ---
 <div class="container section">
   <header class="page-header">
-    <h1>Retreats &amp; Travel</h1>
-    <p class="lead">For 10 years, MBS Travels has been creating meaningful journeys around the world through transformational travel, wellness retreats, cultural exploration, and shared experiences.</p>
+    <h1>{{ "nav.retreats" | t(lang) }}</h1>
+    <p class="lead">{{ "retreats.lead" | t(lang) }}</p>
   </header>
   {% set list = collections.upcomingEvents | whereIn("category", ["Retreat", "Travel"]) %}
   <div class="card-grid" data-upcoming-list>
     {% for item in list %}{% include "partials/event-card.njk" %}{% endfor %}
   </div>
-  <p class="empty-note" data-empty-note {% if list.length %}hidden{% endif %}>No retreats or journeys are scheduled right now. <a href="/past-events/">See where we have been</a>.</p>
+  <p class="empty-note" data-empty-note {% if list.length %}hidden{% endif %}>{{ "retreats.empty" | t(lang) | safe }}</p>
   <section class="testimonials compact">
-    <h2>What past travellers say</h2>
-    {% for t in travelTestimonials %}<blockquote><p>{{ t.quote }}</p><footer>{{ t.name }}</footer></blockquote>{% endfor %}
+    <h2>{{ "event.travellersSay" | t(lang) }}</h2>
+    {% if lang != "en" %}<p class="small">{{ "common.quotesOriginal" | t(lang) }}</p>{% endif %}
+    {% for tq in travelTestimonials %}<blockquote lang="en"><p>{{ tq.quote }}</p><footer>{{ tq.name }}</footer></blockquote>{% endfor %}
   </section>
 </div>

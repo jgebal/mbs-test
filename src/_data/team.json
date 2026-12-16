@@ -8,7 +8,12 @@
         "MBS Travel Leader"
       ],
       "email": "marlen@mbscyprus.com",
-      "photo": "/assets/img/live/team-marilena.webp"
+      "photo": "/assets/img/live/team-marilena.webp",
+      "roles_el": [
+        "Διευθύντρια του MBS Cyprus",
+        "Holistic Business Mentor",
+        "Επικεφαλής του MBS Travel"
+      ]
     },
     {
       "name": "Emi Pieridou",
@@ -16,7 +21,10 @@
         "MBS Client Services"
       ],
       "email": "emi@mbscyprus.com",
-      "photo": "/assets/img/live/team-emi.webp"
+      "photo": "/assets/img/live/team-emi.webp",
+      "roles_el": [
+        "Εξυπηρέτηση πελατών MBS"
+      ]
     },
     {
       "name": "Alexander Vasiliou",
@@ -25,7 +33,11 @@
         "MBS Events Planning"
       ],
       "email": "alex@mbscyprus.com",
-      "photo": "/assets/img/live/team-alexander.webp"
+      "photo": "/assets/img/live/team-alexander.webp",
+      "roles_el": [
+        "Συντονιστής παρουσιάσεων MBS",
+        "Προγραμματισμός εκδηλώσεων MBS"
+      ]
     },
     {
       "name": "Vicky Christou",
@@ -34,7 +46,11 @@
         "MBS Photographer"
       ],
       "email": "cvicky@mbscyprus.com",
-      "photo": "/assets/img/live/team-vicky.webp"
+      "photo": "/assets/img/live/team-vicky.webp",
+      "roles_el": [
+        "Social media και επικοινωνία MBS",
+        "Φωτογράφος MBS"
+      ]
     },
     {
       "name": "Nataly Neocleous",
@@ -42,7 +58,10 @@
         "MBS Art Director"
       ],
       "email": "natalie@mbscyprus.com",
-      "photo": "/assets/img/live/team-nataly.webp"
+      "photo": "/assets/img/live/team-nataly.webp",
+      "roles_el": [
+        "Art Director MBS"
+      ]
     },
     {
       "name": "Christina Lefkati",
@@ -50,7 +69,10 @@
         "MBS Client Services and Event Planning"
       ],
       "email": "",
-      "photo": "/assets/img/live/team-christina.webp"
+      "photo": "/assets/img/live/team-christina.webp",
+      "roles_el": [
+        "Εξυπηρέτηση πελατών και προγραμματισμός εκδηλώσεων MBS"
+      ]
     }
   ]
 }

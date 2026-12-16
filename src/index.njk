@@ -1,73 +1,74 @@
 ---
 layout: layouts/base.njk
-title: Home
-description: Mind, Body & Spirit Cyprus - festivals, retreats, travel and wellbeing events in Cyprus for 25 years.
-permalink: /
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '/' if lang == 'en' else '/' + lang + '/' }}"
+eleventyComputed:
+  title: "{{ 'home.title' | t(lang) }}"
+  description: "{{ 'home.description' | t(lang) }}"
 ---
 {%- set featured = collections.upcomingEvents | where("featured", true) -%}
 {%- set next = featured[0] or collections.upcomingEvents[0] -%}
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-text">
-      <p class="eyebrow">{{ site.tagline }}</p>
-      <h1>Wellbeing festivals, retreats and journeys in Cyprus</h1>
-      <p class="lead">For 25 years, Mind, Body &amp; Spirit Cyprus has been bringing people together through holistic wellbeing, personal growth, conscious living and meaningful experiences.</p>
-      {% if next %}
-      <div class="next-event" data-end="{{ next.data.end | iso }}">
-        <p class="next-label">Next up</p>
-        <p class="next-title"><a href="{{ next.url }}">{{ next.data.title }}</a></p>
-        <p>{{ next.data.start | dateRange(next.data.end) }} &middot; {{ next.data.venue.name }}, {{ next.data.venue.area }}</p>
-        <p><a class="btn btn-primary" href="{{ next.url }}">{% if next.data.booking.status == "on_sale" %}Book now{% else %}See details{% endif %}</a>
-           <a class="btn btn-ghost" href="/whats-on/">All upcoming events</a></p>
+      <p class="eyebrow">{{ "site.tagline" | t(lang) }}</p>
+      <h1>{{ "home.h1" | t(lang) }}</h1>
+      <p class="lead">{{ "home.lead" | t(lang) }}</p>
+      {% if next %}{% set nd = next | eventData(lang) %}
+      <div class="next-event" data-end="{{ nd.end | iso }}">
+        <p class="next-label">{{ "home.nextUp" | t(lang) }}</p>
+        <p class="next-title"><a href="{{ next.url }}">{{ nd.title }}</a></p>
+        <p>{{ nd.start | dateRange(nd.end, lang) }} &middot; {{ nd.venue.name }}, {{ nd.venue.area }}</p>
+        <p><a class="btn btn-primary" href="{{ next.url }}">{% if nd.booking.status == "on_sale" %}{{ "card.bookNow" | t(lang) }}{% else %}{{ "home.seeDetails" | t(lang) }}{% endif %}</a>
+           <a class="btn btn-ghost" href="/whats-on/">{{ "home.allUpcoming" | t(lang) }}</a></p>
       </div>
       {% endif %}
     </div>
-    {% set heroImg = next.data.image | bestImage(next.data.image_fallback) if next else "" %}
-    {% if heroImg %}
-    <img class="hero-image" src="{{ heroImg }}" alt="{{ next.data.image_alt }}">
-    {% endif %}
+    {% set heroImg = (nd.image | bestImage(nd.image_fallback)) if next else "" %}
+    {% if heroImg %}<img class="hero-image" src="{{ heroImg }}" alt="{{ nd.image_alt }}">{% endif %}
   </div>
 </section>
 
 <section class="container section">
   <div class="section-head">
-    <h2>What's on</h2>
-    <a href="/whats-on/">See all upcoming events</a>
+    <h2>{{ "nav.whatson" | t(lang) }}</h2>
+    <a href="/whats-on/">{{ "home.seeAllUpcoming" | t(lang) }}</a>
   </div>
   <div class="card-grid" data-upcoming-list>
     {% for item in collections.upcomingEvents | limit(4) %}{% include "partials/event-card.njk" %}{% endfor %}
   </div>
-  <p class="empty-note" data-empty-note hidden>New events are coming soon. <a href="/past-events/">Browse past events</a> in the meantime.</p>
+  <p class="empty-note" data-empty-note hidden>{{ "home.emptyNote" | t(lang) | safe }}</p>
 </section>
 
 <section class="band">
   <div class="container band-inner">
-    <img src="/assets/img/mbs-25-years.webp" alt="Mind, Body &amp; Spirit Cyprus 25 years anniversary logo" width="300" height="300" loading="lazy">
+    <img src="/assets/img/mbs-25-years.webp" alt="{{ 'img.logo25' | t(lang) }}" width="300" height="300" loading="lazy">
     <div>
-      <h2>One community, many ways to connect</h2>
-      <p>What began as a gathering around mind, body and spirit has evolved into a growing wellbeing ecosystem connecting festivals, transformational travel, retreats, daily wellbeing practices, education, corporate wellbeing, and a vibrant community of practitioners, creators and organisations.</p>
-      <p><a class="btn btn-secondary" href="/about/">Our story</a> <a class="btn btn-ghost" href="/get-involved/">Get involved</a></p>
+      <h2>{{ "home.communityTitle" | t(lang) }}</h2>
+      <p>{{ "home.communityText" | t(lang) }}</p>
+      <p><a class="btn btn-secondary" href="/about/">{{ "nav.story" | t(lang) }}</a> <a class="btn btn-ghost" href="/get-involved/">{{ "nav.involved" | t(lang) }}</a></p>
     </div>
   </div>
 </section>
 
 <section class="container section">
-  <h2>What people say</h2>
+  <h2>{{ "home.peopleSay" | t(lang) }}</h2>
+  {% if lang != "en" %}<p class="small">{{ "common.quotesOriginal" | t(lang) }}</p>{% endif %}
   <div class="testimonials">
-    {% for t in testimonials | limit(3) %}
-    <blockquote><p>{{ t.quote }}</p><footer>{{ t.name }}{% if t.role %}, <span>{{ t.role }}</span>{% endif %}</footer></blockquote>
+    {% for tq in testimonials | limit(3) %}
+    <blockquote lang="en"><p>{{ tq.quote }}</p><footer>{{ tq.name }}{% if tq.role %}, <span>{{ tq.role }}</span>{% endif %}</footer></blockquote>
     {% endfor %}
   </div>
 </section>
 
-{% set galleryLimit = 4 %}{% set galleryTitle = "Snapshots from MBS festivals" %}{% include "partials/gallery.njk" %}
+{% set galleryLimit = 4 %}{% set galleryTitle = "gallery.home" | t(lang) %}{% include "partials/gallery.njk" %}
 
 <section class="container section">
   <div class="section-head">
-    <h2>From the journal</h2>
-    <a href="/journal/">Read the journal</a>
+    <h2>{{ "home.fromJournal" | t(lang) }}</h2>
+    <a href="/journal/">{{ "home.readJournal" | t(lang) }}</a>
   </div>
   <ul class="journal-list">
-    {% for j in collections.journal | reverse %}<li><h3><a href="{{ j.url }}">{{ j.data.title }}</a></h3><p>{{ j.data.teaser }}</p></li>{% endfor %}
+    {% for j in collections.journal | reverse %}{% set jd = j | journalData(lang) %}<li><h3><a href="{{ j.url }}">{{ jd.title }}</a></h3><p>{{ jd.teaser }}</p></li>{% endfor %}
   </ul>
 </section>

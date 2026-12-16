@@ -1,53 +1,128 @@
 {
   "items": [
     {
-      "q": "How much does a festival ticket cost?",
-      "a": "One ticket gives you entry for one day and you can join as many classes and lectures as you like that day. Ticket prices for each event are shown in the Key facts box on the event page. For the MBS Wellbeing Day 2027: EUR 25 online pre-sale, EUR 30 at the door, children under 10 free.",
-      "note": "Current site says EUR 15 in the FAQ but EUR 25/30 on the Wellbeing Day page - MBS to confirm."
+      "q": {
+        "en": "How much does a festival ticket cost?",
+        "el": "Πόσο κοστίζει ένα εισιτήριο για το φεστιβάλ;"
+      },
+      "a": {
+        "en": "One ticket gives you entry for one day and you can join as many classes and lectures as you like that day. Ticket prices for each event are shown in the Key facts box on the event page. For the MBS Wellbeing Day 2027: EUR 25 online pre-sale, EUR 30 at the door, children under 10 free.",
+        "el": "Ένα εισιτήριο σας δίνει είσοδο για μία ημέρα και μπορείτε να παρακολουθήσετε όσα μαθήματα και διαλέξεις θέλετε εκείνη την ημέρα. Οι τιμές για κάθε εκδήλωση αναγράφονται στις Βασικές πληροφορίες στη σελίδα της. Για το MBS Wellbeing Day 2027: EUR 25 ηλεκτρονική προπώληση, EUR 30 στην είσοδο, παιδιά κάτω των 10 δωρεάν."
+      },
+      "note": {
+        "en": "Current site says EUR 15 in the FAQ but EUR 25/30 on the Wellbeing Day page - MBS to confirm.",
+        "el": "Ο σημερινός ιστότοπος αναφέρει EUR 15 στις συχνές ερωτήσεις αλλά EUR 25/30 στη σελίδα του Wellbeing Day - προς επιβεβαίωση από το MBS."
+      }
     },
     {
-      "q": "Is a festival ticket valid for both days?",
-      "a": "No, each ticket is only valid for the day purchased."
+      "q": {
+        "en": "Is a festival ticket valid for both days?",
+        "el": "Ισχύει το εισιτήριο του φεστιβάλ και για τις δύο ημέρες;"
+      },
+      "a": {
+        "en": "No, each ticket is only valid for the day purchased.",
+        "el": "Όχι, κάθε εισιτήριο ισχύει μόνο για την ημέρα για την οποία αγοράστηκε."
+      }
     },
     {
-      "q": "Do I have to prebook a spot for one of the yoga classes?",
-      "a": "No, just be in the designated room 5-10 minutes before the class's scheduled time."
+      "q": {
+        "en": "Do I have to prebook a spot for one of the yoga classes?",
+        "el": "Πρέπει να κλείσω θέση για τα μαθήματα γιόγκα;"
+      },
+      "a": {
+        "en": "No, just be in the designated room 5-10 minutes before the class's scheduled time.",
+        "el": "Όχι, απλώς βρίσκεστε στην αίθουσα 5-10 λεπτά πριν από την ώρα έναρξης του μαθήματος."
+      }
     },
     {
-      "q": "Can we reserve our spot in a class?",
-      "a": "No. Please be at the room at least 10 minutes before and arrive at the venue at least 30 minutes earlier. It takes some time to park, walk, wait in the queue and find your way to the classroom."
+      "q": {
+        "en": "Can we reserve our spot in a class?",
+        "el": "Μπορούμε να κρατήσουμε θέση σε ένα μάθημα;"
+      },
+      "a": {
+        "en": "No. Please be at the room at least 10 minutes before and arrive at the venue at least 30 minutes earlier. It takes some time to park, walk, wait in the queue and find your way to the classroom.",
+        "el": "Όχι. Βρίσκεστε στην αίθουσα τουλάχιστον 10 λεπτά πριν και φτάστε στον χώρο τουλάχιστον 30 λεπτά νωρίτερα. Χρειάζεται χρόνος για στάθμευση, περπάτημα, αναμονή στην ουρά και για να βρείτε την αίθουσα."
+      }
     },
     {
-      "q": "Do you provide yoga mats?",
-      "a": "No, please bring your own yoga mat or towel."
+      "q": {
+        "en": "Do you provide yoga mats?",
+        "el": "Παρέχετε στρωματάκια γιόγκα;"
+      },
+      "a": {
+        "en": "No, please bring your own yoga mat or towel.",
+        "el": "Όχι, παρακαλούμε φέρτε το δικό σας στρωματάκι ή μια πετσέτα."
+      }
     },
     {
-      "q": "Is there parking?",
-      "a": "There is a parking area for visitors at the St Raphael Resort in Limassol, and you may find other parking spots around the area. If you plan to spend a lot of time with us, we recommend parking further away and walking a little, to save spots for older people, families and people with disabilities. You can also arrange to come in groups to save even more spots and energy!"
+      "q": {
+        "en": "Is there parking?",
+        "el": "Υπάρχει χώρος στάθμευσης;"
+      },
+      "a": {
+        "en": "There is a parking area for visitors at the St Raphael Resort in Limassol, and you may find other parking spots around the area. If you plan to spend a lot of time with us, we recommend parking further away and walking a little, to save spots for older people, families and people with disabilities. You can also arrange to come in groups to save even more spots and energy!",
+        "el": "Στο St Raphael Resort στη Λεμεσό υπάρχει χώρος στάθμευσης για επισκέπτες και θα βρείτε και άλλες θέσεις στη γύρω περιοχή. Αν σκοπεύετε να μείνετε αρκετή ώρα μαζί μας, παρκάρετε λίγο πιο μακριά και περπατήστε, ώστε να μένουν θέσεις για ηλικιωμένους, οικογένειες και άτομα με αναπηρία. Μπορείτε επίσης να έρθετε μαζί με φίλους για να εξοικονομήσετε θέσεις και ενέργεια!"
+      }
     },
     {
-      "q": "Do you teach yoga?",
-      "a": "MBS Cyprus creates events throughout the year. During those events, yoga classes are taught throughout the day by experienced teachers and instructors."
+      "q": {
+        "en": "Do you teach yoga?",
+        "el": "Κάνετε μαθήματα γιόγκα;"
+      },
+      "a": {
+        "en": "MBS Cyprus creates events throughout the year. During those events, yoga classes are taught throughout the day by experienced teachers and instructors.",
+        "el": "Το MBS Cyprus διοργανώνει εκδηλώσεις όλο τον χρόνο. Σε αυτές, έμπειροι δάσκαλοι διδάσκουν μαθήματα γιόγκα σε όλη τη διάρκεια της ημέρας."
+      }
     },
     {
-      "q": "Is there accommodation at the venue?",
-      "a": "The MBS Wellbeing Festival in Limassol is hosted at St Raphael Resort, where you can rent a room."
+      "q": {
+        "en": "Is there accommodation at the venue?",
+        "el": "Υπάρχει διαμονή στον χώρο της εκδήλωσης;"
+      },
+      "a": {
+        "en": "The MBS Wellbeing Festival in Limassol is hosted at St Raphael Resort, where you can rent a room.",
+        "el": "Το MBS Wellbeing Festival στη Λεμεσό φιλοξενείται στο St Raphael Resort, όπου μπορείτε να κλείσετε δωμάτιο."
+      }
     },
     {
-      "q": "Do you make accommodation bookings?",
-      "a": "Unfortunately not, you will need to contact the hotel directly. Mention that you are an MBS participant or visitor to benefit from the offer."
+      "q": {
+        "en": "Do you make accommodation bookings?",
+        "el": "Κάνετε κρατήσεις διαμονής;"
+      },
+      "a": {
+        "en": "Unfortunately not, you will need to contact the hotel directly. Mention that you are an MBS participant or visitor to benefit from the offer.",
+        "el": "Δυστυχώς όχι, θα χρειαστεί να επικοινωνήσετε απευθείας με το ξενοδοχείο. Αναφέρετε ότι είστε συμμετέχων ή επισκέπτης του MBS για να επωφεληθείτε από την προσφορά."
+      }
     },
     {
-      "q": "Where can I buy my ticket?",
-      "a": "Online, from the Book button on each event page, or at the festival entrance where door sales are offered. Come early to avoid waiting in the queue."
+      "q": {
+        "en": "Where can I buy my ticket?",
+        "el": "Από πού μπορώ να αγοράσω εισιτήριο;"
+      },
+      "a": {
+        "en": "Online, from the Book button on each event page, or at the festival entrance where door sales are offered. Come early to avoid waiting in the queue.",
+        "el": "Ηλεκτρονικά, από το κουμπί Κράτηση στη σελίδα κάθε εκδήλωσης, ή στην είσοδο του φεστιβάλ όπου διατίθενται εισιτήρια. Ελάτε νωρίς για να αποφύγετε την ουρά."
+      }
     },
     {
-      "q": "Can I get a refund?",
-      "a": "Please see our Cancellation & Refund Policy. Each event page also shows a short cancellation summary next to the Book button."
+      "q": {
+        "en": "Can I get a refund?",
+        "el": "Μπορώ να πάρω πίσω τα χρήματά μου;"
+      },
+      "a": {
+        "en": "Please see our Cancellation & Refund Policy. Each event page also shows a short cancellation summary next to the Book button.",
+        "el": "Δείτε την Πολιτική Ακυρώσεων & Επιστροφών. Κάθε σελίδα εκδήλωσης εμφανίζει επίσης μια σύντομη περίληψη των όρων ακύρωσης δίπλα στο κουμπί Κράτηση."
+      }
     },
     {
-      "q": "Are there healthy food options?",
-      "a": "Yes, a variety of nutritious and healthy food and drink options are provided at the venue's lobby by our hosts from the St Raphael Resort."
+      "q": {
+        "en": "Are there healthy food options?",
+        "el": "Υπάρχουν υγιεινές επιλογές φαγητού;"
+      },
+      "a": {
+        "en": "Yes, a variety of nutritious and healthy food and drink options are provided at the venue's lobby by our hosts from the St Raphael Resort.",
+        "el": "Ναι, οι οικοδεσπότες μας στο St Raphael Resort προσφέρουν ποικιλία θρεπτικών και υγιεινών επιλογών φαγητού και ποτού στο λόμπι του χώρου."
+      }
     }
   ]
 }

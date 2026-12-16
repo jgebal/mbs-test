@@ -1,9 +1,11 @@
 ---
 layout: layouts/page.njk
-title: External link
-permalink: /external/
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '' if lang == 'en' else '/' + lang }}/external/"
 scripts: ["/assets/js/external.js"]
+eleventyComputed:
+  title: "{{ 'ext.title' | t(lang) }}"
 ---
-<p>This prototype does not connect to other websites. In the live site, this link would open:</p>
-<p class="ext-target" data-ext-target>(address not given)</p>
-<p><a href="/" data-back>Back to the previous page</a></p>
+<p>{{ "ext.text" | t(lang) }}</p>
+<p class="ext-target" data-ext-target>{{ "ext.none" | t(lang) }}</p>
+<p><a href="/" data-back>{{ "ext.back" | t(lang) }}</a></p>

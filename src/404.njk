@@ -1,7 +1,9 @@
 ---
 layout: layouts/page.njk
-title: Page not found
-permalink: /404.html
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '' if lang == 'en' else '/' + lang }}/404.html"
+eleventyComputed:
+  title: "{{ 'p404.title' | t(lang) }}"
 ---
-<p>Sorry, we could not find that page. It may have moved when the site was redesigned.</p>
-<ul><li><a href="/whats-on/">What's on</a></li><li><a href="/past-events/">Past events</a></li><li><a href="/contact/">Contact us</a></li></ul>
+<p>{{ "p404.text" | t(lang) }}</p>
+<ul><li><a href="/whats-on/">{{ "nav.whatson" | t(lang) }}</a></li><li><a href="/past-events/">{{ "nav.past" | t(lang) }}</a></li><li><a href="/contact/">{{ "nav.contact" | t(lang) }}</a></li></ul>

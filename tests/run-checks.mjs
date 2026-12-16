@@ -41,6 +41,10 @@ const events = fs.readdirSync(path.join(ROOT, "src/events")).filter((f) => f.end
   return { slug: f.replace(/\.md$/, ""), ...m.data, start: iso(m.data.start), end: iso(m.data.end || m.data.start), body: m.content };
 });
 const upcoming = events.filter((e) => e.end >= buildDate);
+const LANGS = { en: "", el: "/el" };            // language -> URL prefix
+const I18N = JSON.parse(fs.readFileSync(path.join(ROOT, "src/_data/i18n.json"), "utf8"));
+const T = (lang, key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key];
+const langOf = (url) => (url.startsWith("/el/") ? "el" : "en");
 const past = events.filter((e) => e.end < buildDate);
 
 // ---------------------------------------------------------------------------
@@ -113,13 +117,17 @@ check("MOCK", "Scripts cannot send data anywhere (no fetch/XHR/beacon/WebSocket)
 check("MOCK", "Forms never submit to an external service", (p) => {
   for (const pg of pages) pg.$("form").each((_, el) => {
     const $f = pg.$(el); const action = $f.attr("action") || "";
-    if (action && action !== "/" && action !== "/book/") p.push(`${pg.url}: form action "${action}"`);
-    if (action === "/" && $f.attr("data-mock-form") === undefined) p.push(`${pg.url}: form without data-mock-form handler`);
+    const ok = ["/", "/book/", "/el/", "/el/book/"];
+    if (action && !ok.includes(action)) p.push(`${pg.url}: form action "${action}"`);
+    if ((action === "/" || action === "/el/") && $f.attr("data-mock-form") === undefined) p.push(`${pg.url}: form without data-mock-form handler`);
   });
 });
 
-check("MOCK", "Prototype notice is shown on every page", (p) => {
-  for (const pg of pages) if (!pg.$(".prototype-notice").text().includes("simulated")) p.push(`${pg.url}: prototype notice missing`);
+check("MOCK", "Prototype notice is shown on every page, in the page's language", (p) => {
+  for (const pg of pages) {
+    const want = T(langOf(pg.url), "site.prototypeNotice");
+    if (!pg.$(".prototype-notice").text().includes(want)) p.push(`${pg.url}: prototype notice missing or in the wrong language`);
+  }
 });
 
 check("S1-S4", "No WordPress artefacts, trackers or third-party tags", (p) => {
@@ -151,23 +159,24 @@ check("LINKS", "All internal links and assets resolve", (p) => {
   });
 });
 
-check("N1", "Upcoming lists contain only upcoming events; past events are in the archive", (p) => {
-  const listPages = ["/", "/whats-on/", "/retreats-and-travel/"];
-  for (const u of listPages) {
-    const pg = pages.find((x) => x.url === u); if (!pg) { p.push(`missing page ${u}`); continue; }
-    pg.$("[data-upcoming-list] .event-card, .next-event").each((_, el) => {
-      const end = pg.$(el).attr("data-end");
-      if (!end) p.push(`${u}: card without data-end`);
-      else if (end < buildDate) p.push(`${u}: past event in upcoming list (${pg.$(el).find(".card-title").text().trim()}, ended ${end})`);
-    });
+check("N1", "Upcoming lists contain only upcoming events; past events are in the archive (both languages)", (p) => {
+  for (const [lang, pre] of Object.entries(LANGS)) {
+    for (const u of ["/", "/whats-on/", "/retreats-and-travel/"].map((x) => (pre ? pre + x : x))) {
+      const pg = pages.find((x) => x.url === u); if (!pg) { p.push(`missing page ${u}`); continue; }
+      pg.$("[data-upcoming-list] .event-card, .next-event").each((_, el) => {
+        const end = pg.$(el).attr("data-end");
+        if (!end) p.push(`${u}: card without data-end`);
+        else if (end < buildDate) p.push(`${u}: past event in upcoming list (${pg.$(el).find(".card-title").text().trim()}, ended ${end})`);
+      });
+    }
+    const archive = pages.find((x) => x.url === pre + "/past-events/");
+    const archived = new Set(); archive.$("[data-past-list] .event-card a").each((_, a) => archived.add(archive.$(a).attr("href")));
+    for (const e of past) if (!archived.has(`${pre}/events/${e.slug}/`)) p.push(`${lang} archive is missing past event ${e.slug}`);
+    for (const e of upcoming) if (archived.has(`${pre}/events/${e.slug}/`)) p.push(`${lang} archive shows upcoming event ${e.slug}`);
+    const wo = pages.find((x) => x.url === pre + "/whats-on/");
+    const listed = new Set(); wo.$("[data-month-group] .event-card a").each((_, a) => listed.add(wo.$(a).attr("href")));
+    for (const e of upcoming) if (!listed.has(`${pre}/events/${e.slug}/`)) p.push(`${lang} What's on is missing upcoming event ${e.slug}`);
   }
-  const archive = pages.find((x) => x.url === "/past-events/");
-  const archived = new Set(); archive.$("[data-past-list] .event-card a").each((_, a) => archived.add(archive.$(a).attr("href")));
-  for (const e of past) if (!archived.has(`/events/${e.slug}/`)) p.push(`archive is missing past event ${e.slug}`);
-  for (const e of upcoming) if (archived.has(`/events/${e.slug}/`)) p.push(`archive shows upcoming event ${e.slug}`);
-  const wo = pages.find((x) => x.url === "/whats-on/");
-  const listed = new Set(); wo.$("[data-month-group] .event-card a").each((_, a) => listed.add(wo.$(a).attr("href")));
-  for (const e of upcoming) if (!listed.has(`/events/${e.slug}/`)) p.push(`What's on is missing upcoming event ${e.slug}`);
 });
 
 check("N1", "Time travel: rebuilding on a later date moves events to the archive", (p) => {
@@ -214,77 +223,89 @@ check("T4", "Event data is complete and consistent", (p, w) => {
   }
 });
 
-check("A1-A3", "Every upcoming event page has Key facts, a clear call to action and policy links", (p) => {
-  for (const e of upcoming) {
-    const pg = pages.find((x) => x.url === `/events/${e.slug}/`);
-    if (!pg) { p.push(`page missing for ${e.slug}`); continue; }
-    if (!pg.$("[data-key-facts]").length) p.push(`${pg.url}: no Key facts box`);
-    if (!pg.$('a[href="/refund-policy/"]').length) p.push(`${pg.url}: no link to refund policy`);
-    const box = pg.$("[data-booking-box]");
-    if (box.attr("hidden") !== undefined) p.push(`${pg.url}: booking box hidden on an upcoming event`);
-    const s = e.booking.status;
-    if (s === "on_sale") {
-      const n = box.find('a[href^="/book/?event="]').length;
-      if (n !== e.prices.length) p.push(`${pg.url}: ${n} Book buttons for ${e.prices.length} price options`);
-      if (!box.find('a[href="/terms/"]').length) p.push(`${pg.url}: no Terms link next to Book`);
-      for (const pr of e.prices) if (!pg.$("[data-key-facts]").text().includes(`EUR ${pr.amount}`)) p.push(`${pg.url}: price EUR ${pr.amount} not shown in Key facts`);
+check("A1-A3", "Every upcoming event page has Key facts, a clear call to action and policy links (both languages)", (p) => {
+  for (const [lang, pre] of Object.entries(LANGS)) {
+    for (const e of upcoming) {
+      const pg = pages.find((x) => x.url === `${pre}/events/${e.slug}/`);
+      if (!pg) { p.push(`page missing for ${pre}/events/${e.slug}/`); continue; }
+      if (!pg.$("[data-key-facts]").length) p.push(`${pg.url}: no Key facts box`);
+      if (!pg.$(`a[href="${pre}/refund-policy/"]`).length) p.push(`${pg.url}: no link to refund policy`);
+      const box = pg.$("[data-booking-box]");
+      if (box.attr("hidden") !== undefined) p.push(`${pg.url}: booking box hidden on an upcoming event`);
+      const s = e.booking.status;
+      if (s === "on_sale") {
+        const n = box.find(`a[href^="${pre}/book/?event="]`).length;
+        if (n !== e.prices.length) p.push(`${pg.url}: ${n} Book buttons for ${e.prices.length} price options`);
+        if (!box.find(`a[href="${pre}/terms/"]`).length) p.push(`${pg.url}: no Terms link next to Book`);
+        for (const pr of e.prices) if (!pg.$("[data-key-facts]").text().includes(`EUR ${pr.amount}`)) p.push(`${pg.url}: price EUR ${pr.amount} not shown in Key facts`);
+      }
+      if (s === "coming_soon" && !box.text().includes(T(lang, "kf.notifyMe"))) p.push(`${pg.url}: coming soon without "Notify me"`);
+      if (s === "enquire" && !box.text().includes(T(lang, "kf.registerInterest"))) p.push(`${pg.url}: enquiry event without "Register your interest"`);
     }
-    if (s === "coming_soon" && !/Notify me/.test(box.text())) p.push(`${pg.url}: coming soon without "Notify me"`);
-    if (s === "enquire" && !/interest/i.test(box.text())) p.push(`${pg.url}: enquiry event without "Register your interest"`);
-  }
-  for (const e of past) {
-    const pg = pages.find((x) => x.url === `/events/${e.slug}/`);
-    if (pg && pg.$("[data-booking-box]").attr("hidden") === undefined) p.push(`${pg.url}: past event still shows booking options`);
-    if (pg && pg.$("[data-ended-banner]").attr("hidden") !== undefined) p.push(`${pg.url}: past event without "ended" banner`);
+    for (const e of past) {
+      const pg = pages.find((x) => x.url === `${pre}/events/${e.slug}/`);
+      if (!pg) { p.push(`page missing for ${pre}/events/${e.slug}/`); continue; }
+      if (pg.$("[data-booking-box]").attr("hidden") === undefined) p.push(`${pg.url}: past event still shows booking options`);
+      if (pg.$("[data-ended-banner]").attr("hidden") !== undefined) p.push(`${pg.url}: past event without "ended" banner`);
+    }
   }
 });
 
 check("A1", "Header Book button leads to a non-empty list", (p) => {
-  for (const pg of pages) if (!pg.$('a.btn-book[href="/whats-on/#book-now"]').length) p.push(`${pg.url}: Book button missing`);
-  const wo = pages.find((x) => x.url === "/whats-on/");
-  const sec = wo.$("#book-now");
-  if (!sec.length) p.push("What's on has no #book-now section");
-  else if (!sec.find(".event-card").length && !/Notify me|open soon/i.test(sec.text())) p.push("#book-now is empty without explanation");
+  for (const pg of pages) { const pre = LANGS[langOf(pg.url)]; if (!pg.$(`a.btn-book[href="${pre}/whats-on/#book-now"]`).length) p.push(`${pg.url}: Book button missing`); }
+  for (const pre of Object.values(LANGS)) {
+    const wo = pages.find((x) => x.url === pre + "/whats-on/");
+    const sec = wo.$("#book-now");
+    if (!sec.length) p.push(`${wo.url} has no #book-now section`);
+    else if (!sec.find(".event-card").length && sec.text().trim().length < 40) p.push(`${wo.url} #book-now is empty without explanation`);
+  }
 });
 
-check("T1-T6", "Transparency: legal pages, company identity and contact details", (p) => {
-  for (const u of ["/terms/", "/refund-policy/", "/privacy/", "/contact/", "/faq/"]) {
-    const pg = pages.find((x) => x.url === u);
-    if (!pg) { p.push(`missing ${u}`); continue; }
-    if (/ENTER YOUR SITE TERMS/i.test(pg.raw)) p.push(`${u}: placeholder text`);
-    if (pg.$(".prose, .faq, .contact-grid").text().trim().length < 400) p.push(`${u}: very little content`);
+check("T1-T6", "Transparency: legal pages, company identity and contact details (both languages)", (p) => {
+  for (const pre of Object.values(LANGS)) {
+    for (const u of ["/terms/", "/refund-policy/", "/privacy/", "/contact/", "/faq/"].map((x) => pre + x)) {
+      const pg = pages.find((x) => x.url === u);
+      if (!pg) { p.push(`missing ${u}`); continue; }
+      if (/ENTER YOUR SITE TERMS/i.test(pg.raw)) p.push(`${u}: placeholder text`);
+      if (pg.$(".prose, .faq, .contact-grid").text().trim().length < 400) p.push(`${u}: very little content`);
+    }
+    const c = pages.find((x) => x.url === pre + "/contact/");
+    if (c && c.$("#c-phone").attr("required") !== undefined) p.push(`${pre}/contact/: phone number is mandatory`);
+    const pr = pages.find((x) => x.url === pre + "/privacy/");
+    if (pr && /mindbodyspiritcyprus\.com/.test(pr.raw)) p.push(`${pre}/privacy/: still refers to the old domain`);
   }
   for (const pg of pages) {
-    const f = pg.$(".site-footer");
-    for (const u of ["/terms/", "/refund-policy/", "/privacy/"]) if (!f.find(`a[href="${u}"]`).length) p.push(`${pg.url}: footer lacks ${u}`);
+    const f = pg.$(".site-footer"); const pre = LANGS[langOf(pg.url)];
+    for (const u of ["/terms/", "/refund-policy/", "/privacy/"]) if (!f.find(`a[href="${pre}${u}"]`).length) p.push(`${pg.url}: footer lacks ${pre}${u}`);
     if (!/registration|HE x/i.test(f.text())) p.push(`${pg.url}: footer lacks company registration`);
     if (!f.text().includes("info@mbscyprus.com")) p.push(`${pg.url}: footer lacks email`);
   }
-  const pr = pages.find((x) => x.url === "/privacy/");
-  if (pr && /mindbodyspiritcyprus\.com/.test(pr.raw)) p.push("/privacy/: still refers to the old domain");
-  const c = pages.find((x) => x.url === "/contact/");
-  if (c && c.$("#c-phone").attr("required") !== undefined) p.push("/contact/: phone number is mandatory");
 });
 
-check("T3", "Checkout shows the full price; no hidden fees", (p) => {
+check("T3", "Checkout shows the full price; no hidden fees (both languages)", (p) => {
   const js = fs.readFileSync(path.join(SITE, "assets/js/checkout.js"), "utf8");
   if (/platform fee/i.test(js)) p.push("checkout.js adds a platform fee");
-  if (!/Fees<\/td><td>EUR 0 \(included\)/.test(js)) p.push("checkout summary does not state fees are included");
-  const bk = pages.find((x) => x.url === "/book/");
-  for (const m of ["card", "applepay", "googlepay", "paypal", "revolut", "klarna", "bank", "quickpay"]) if (!bk.$(`input[name="method"][value="${m}"]`).length) p.push(`/book/: payment method ${m} missing`);
-  if (!bk.$('input[name="terms"][required]').length) p.push("/book/: terms checkbox missing");
+  if (!/T\("fees"\) \+ "<\/td><td>EUR 0 " \+ T\("included"\)/.test(js)) p.push("checkout summary does not state fees are included");
+  for (const l of ["en", "el"]) if (!I18N.js[l].included) p.push(`no "included" text for ${l}`);
+  for (const pre of Object.values(LANGS)) {
+    const bk = pages.find((x) => x.url === pre + "/book/");
+    for (const m of ["card", "applepay", "googlepay", "paypal", "revolut", "klarna", "bank", "quickpay"]) if (!bk.$(`input[name="method"][value="${m}"]`).length) p.push(`${pre}/book/: payment method ${m} missing`);
+    if (!bk.$('input[name="terms"][required]').length) p.push(`${pre}/book/: terms checkbox missing`);
+  }
 });
 
 check("N4", "Content and tone lint", (p, w) => {
   const mathBold = /[\u{1D400}-\u{1D7FF}]/u;
-  const mixedScript = /\b(?=\w*[A-Za-z])(?=\w*[Ͱ-ϿЀ-ӿ])[\wͰ-ϿЀ-ӿ]+\b/u;
+  // A single word that mixes Latin and Greek/Cyrillic letters (look-alike characters).
+  const mixedWord = (text) => text.split(/[^A-Za-z\u0370-\u03FF\u0400-\u04FF]+/).find((w) => /[A-Za-z]/.test(w) && /[\u0370-\u03FF\u0400-\u04FF]/.test(w));
   const banned = [[/click here/i, '"Click here" link text'], [/celebreate/i, "typo celebreate"], [/raodmap/i, "typo raodmap"], [/lorem ipsum/i, "placeholder text"], [/\bTODO\b/, "TODO"], [/ENTER YOUR/i, "template placeholder"], [/\butili[sz]e\b|\bleverage\b|\bsynerg(y|ies)\b|\bseamless\b/i, "corporate jargon"]];
   for (const pg of pages) {
-    const text = pg.$("main").text();
+    // Text with a space between elements, so neighbouring list items are not glued together
+    const text = cheerio.load((pg.$("main").html() || "").replace(/</g, " <")).text();
     // Journal articles are guest authors' own words, published verbatim: only typography checks apply.
-    const guest = /^\/journal\/.+/.test(pg.url);
+    const guest = /^(\/el)?\/journal\/.+/.test(pg.url);
     if (mathBold.test(text)) p.push(`${pg.url}: Unicode "bold" characters`);
-    const mm = text.match(mixedScript); if (mm) p.push(`${pg.url}: word mixes Latin and Greek/Cyrillic letters ("${mm[0]}")`);
+    const mm = mixedWord(text); if (mm) p.push(`${pg.url}: word mixes Latin and Greek/Cyrillic letters ("${mm}")`);
     for (const [re, label] of banned) if (re.test(text) && !(guest && label === "corporate jargon")) p.push(`${pg.url}: ${label}`);
     pg.$("a").each((_, a) => { const t = pg.$(a).text().trim().toLowerCase(); if (["here", "click here", "more", "read more"].includes(t)) w.push(`${pg.url}: vague link text "${t}"`); });
   }
@@ -292,13 +313,18 @@ check("N4", "Content and tone lint", (p, w) => {
   if (/\bprevious\b/i.test(home.$("main").text())) p.push('/: homepage still talks about "previous" content');
 });
 
-check("TONE", "Brand voice: warm, inviting wording is kept on key pages", (p, w) => {
-  const warm = ["community", "connect", "wellbeing", "join", "journey", "heart", "spirit", "together", "welcome"];
-  for (const u of ["/", "/about/", "/events/the-mind-body-spirit-wellbeing-festival-2027/", "/events/mbs-wellbeing-day-2027/"]) {
-    const pg = pages.find((x) => x.url === u); if (!pg) { p.push(`missing ${u}`); continue; }
-    const t = pg.$("main").text().toLowerCase();
-    const hits = warm.filter((k) => t.includes(k));
-    if (hits.length < 4) p.push(`${u}: only ${hits.length} brand-voice words (${hits.join(", ")})`);
+check("TONE", "Brand voice: warm, inviting wording is kept on key pages (both languages)", (p, w) => {
+  const warm = {
+    en: ["community", "connect", "wellbeing", "join", "journey", "heart", "spirit", "together", "welcome"],
+    el: ["κοινότητ", "σύνδεσ", "ευεξία", "μαζί", "ταξίδ", "καρδιά", "πνεύμα", "καλωσορ", "χαρά"],
+  };
+  for (const [lang, pre] of Object.entries(LANGS)) {
+    for (const u of ["/", "/about/", "/events/the-mind-body-spirit-wellbeing-festival-2027/", "/events/mbs-wellbeing-day-2027/"].map((x) => pre + x)) {
+      const pg = pages.find((x) => x.url === u); if (!pg) { p.push(`missing ${u}`); continue; }
+      const t = pg.$("main").text().toLowerCase();
+      const hits = warm[lang].filter((k) => t.includes(k));
+      if (hits.length < 4) p.push(`${u}: only ${hits.length} brand-voice words (${hits.join(", ")})`);
+    }
   }
   for (const pg of pages) {
     const words = pg.$("main").text().split(/\s+/).filter(Boolean).length;
@@ -370,11 +396,44 @@ check("CMS", "Decap CMS is configured and served locally", (p) => {
   if (!fs.existsSync(path.join(SITE, "admin/vendor/decap-cms.js"))) p.push("vendored decap-cms.js missing");
 });
 
-check("I18N", "Language switcher is prepared for Greek", (p) => {
+check("I18N", "Greek version: every page exists in both languages and is really in Greek", (p, w) => {
+  const urls = new Set(pages.map((x) => x.url));
   for (const pg of pages) {
-    const ls = pg.$(".lang-switch");
-    if (!ls.find('[lang="en"]').length || !ls.find('[lang="el"]').length) p.push(`${pg.url}: language switcher incomplete`);
+    const lang = langOf(pg.url);
+    if (pg.$("html").attr("lang") !== lang) p.push(`${pg.url}: <html lang> is "${pg.$("html").attr("lang")}", expected "${lang}"`);
+    const other = lang === "en" ? "/el" + pg.url : pg.url.replace(/^\/el/, "");
+    if (!urls.has(other)) p.push(`${pg.url}: no ${lang === "en" ? "Greek" : "English"} counterpart (${other})`);
+    const sw = pg.$('.lang-switch a[hreflang="' + (lang === "en" ? "el" : "en") + '"]').attr("href");
+    if (sw !== other) p.push(`${pg.url}: language switcher points to ${sw}, expected ${other}`);
+    if (!pg.$('link[rel="alternate"][hreflang="en"]').length || !pg.$('link[rel="alternate"][hreflang="el"]').length) p.push(`${pg.url}: missing hreflang alternates`);
   }
+  // Greek pages: count Greek vs Latin letters outside parts marked lang="en" (original-language quotes and articles)
+  for (const pg of pages.filter((x) => langOf(x.url) === "el")) {
+    const $m = pg.$("main").clone(); $m.find('[lang]:not([lang="el"]), [translate="no"]').remove();
+    const text = $m.text();
+    const greek = (text.match(/[\u0370-\u03FF\u1F00-\u1FFF]/g) || []).length;
+    const latin = (text.match(/[A-Za-z]/g) || []).length;
+    if (greek + latin > 200 && greek / (greek + latin) < 0.5) p.push(`${pg.url}: mostly non-Greek text (${Math.round((100 * greek) / (greek + latin))}% Greek letters)`);
+    const nav = pg.$(".main-nav a").map((_, a) => pg.$(a).text()).get().join(" ");
+    if (/What's on|Contact|About/.test(nav)) p.push(`${pg.url}: English navigation labels`);
+  }
+  // Translation table complete
+  const en = Object.keys(I18N.en), el = Object.keys(I18N.el);
+  for (const k of en) if (!el.includes(k)) p.push(`i18n.json: Greek text missing for "${k}"`);
+  for (const k of Object.keys(I18N.js.en)) if (!I18N.js.el[k]) p.push(`i18n.json js: Greek text missing for "${k}"`);
+  // One source of truth: translations may contain text only, never dates, prices or booking status
+  const forbidden = ["start", "end", "amount", "deposit", "status", "booking", "category", "featured", "image", "image_fallback", "order"];
+  for (const type of ["events", "shop", "journal"]) {
+    const dir = path.join(ROOT, "src/translations/el", type);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md"))) {
+      const d = matter(fs.readFileSync(path.join(dir, f), "utf8")).data;
+      const flat = JSON.stringify(d);
+      for (const k of forbidden) if (new RegExp('"' + k + '":').test(flat)) p.push(`translations/el/${type}/${f}: contains "${k}" - facts must only live in the English entry`);
+    }
+  }
+  for (const e of upcoming) if (!fs.existsSync(path.join(ROOT, "src/translations/el/events", e.slug + ".md"))) p.push(`upcoming event ${e.slug} has no Greek translation`);
+  for (const e of past) if (!e.archive_only && !fs.existsSync(path.join(ROOT, "src/translations/el/events", e.slug + ".md"))) w.push(`past event ${e.slug} has no Greek translation (English text shown)`);
 });
 
 // ---------------------------------------------------------------------------

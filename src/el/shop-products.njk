@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+lang: el
+pagination:
+  data: collections.products
+  size: 1
+  alias: item
+permalink: "/el/shop/{{ item.fileSlug }}/"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ (item | productData('el')).title }}"
+---
+{%- set d = item | productData("el") -%}
+{%- set bodyHtml = d.bodyHtml -%}
+{% include "partials/product-body.njk" %}

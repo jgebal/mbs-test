@@ -1,17 +1,19 @@
 ---
 layout: layouts/base.njk
-title: Past events
-description: Archive of MBS Cyprus events, festivals, retreats and journeys.
-permalink: /past-events/
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '' if lang == 'en' else '/' + lang }}/past-events/"
+eleventyComputed:
+  title: "{{ 'nav.past' | t(lang) }}"
+  description: "{{ 'past.description' | t(lang) }}"
 ---
 <div class="container section">
   <header class="page-header">
-    <h1>Past events</h1>
-    <p class="lead">A look back at MBS festivals, retreats, journeys and workshops. Looking for something new? See <a href="/whats-on/">what's on</a>.</p>
+    <h1>{{ "nav.past" | t(lang) }}</h1>
+    <p class="lead">{{ "past.lead" | t(lang) | safe }}</p>
   </header>
   <div class="search-box" data-archive-search hidden>
-    <label for="archive-q">Search the archive</label>
-    <input id="archive-q" type="search" placeholder="e.g. Reiki, Tochni, Thailand">
+    <label for="archive-q">{{ "past.search" | t(lang) }}</label>
+    <input id="archive-q" type="search" placeholder="{{ 'past.searchPlaceholder' | t(lang) }}">
   </div>
   {% set cardPast = true %}
   {% for yearGroup in collections.pastEvents | groupByYear %}
@@ -22,5 +24,5 @@ permalink: /past-events/
     </div>
   </section>
   {% endfor %}
-  <p class="empty-note" data-archive-empty hidden>No past events match your search.</p>
+  <p class="empty-note" data-archive-empty hidden>{{ "past.noMatch" | t(lang) }}</p>
 </div>

@@ -1,19 +1,21 @@
 ---
 layout: layouts/page.njk
-title: Meet the team
-eyebrow: About MBS Cyprus
-lead: The people who make MBS happen.
-permalink: /about/team/
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '' if lang == 'en' else '/' + lang }}/about/team/"
+eleventyComputed:
+  title: "{{ 'team.title' | t(lang) }}"
+  eyebrow: "{{ 'about.eyebrow' | t(lang) }}"
+  lead: "{{ 'team.lead' | t(lang) }}"
 ---
 <ul class="team-grid">
   {% for p in team.items %}
   <li class="person-card">
     {% set ph = p.photo | bestImage %}
-    {% if ph %}<img class="team-photo" src="{{ ph }}" alt="Portrait of {{ p.name }}" width="150" height="150" loading="lazy">{% endif %}
+    {% if ph %}<img class="team-photo" src="{{ ph }}" alt="{{ 'team.portrait' | t(lang) }} {{ p.name }}" width="150" height="150" loading="lazy">{% endif %}
     <h2>{{ p.name }}</h2>
-    <p>{{ p.roles | join(" &middot; ") | safe }}</p>
+    <p>{{ (p.roles_el if (lang == "el" and p.roles_el) else p.roles) | join(" &middot; ") | safe }}</p>
     {% if p.email %}<p class="small">{{ p.email }}</p>{% endif %}
   </li>
   {% endfor %}
 </ul>
-<p>To reach any of us, use the <a href="/contact/">contact page</a>.</p>
+<p>{{ "team.reach" | t(lang) | safe }}</p>

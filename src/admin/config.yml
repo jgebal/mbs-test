@@ -137,6 +137,97 @@ collections:
       - { label: "Cancellation & Refund Policy", name: refund, file: src/refund-policy.md, fields: [{ label: Title, name: title, widget: string }, { label: "Still a draft", name: draft, widget: boolean }, { label: Body, name: body, widget: markdown }] }
       - { label: "Privacy & Cookies", name: privacy, file: src/privacy.md, fields: [{ label: Title, name: title, widget: string }, { label: "Still a draft", name: draft, widget: boolean }, { label: Body, name: body, widget: markdown }] }
 
+  # ---- Greek (Ελληνικά) ----------------------------------------------------
+  # Greek entries contain TEXT ONLY. Dates, prices, deposits and booking status
+  # always come from the English event, so the two languages cannot disagree.
+  - name: events_el
+    label: "Events - Greek text"
+    label_singular: "Greek event text"
+    description: "Greek translation of an event. Use the same file name as the English event. Leave a field empty to show the English text."
+    folder: src/translations/el/events
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title (Greek)", name: title, widget: string }
+      - { label: "Short summary (Greek)", name: summary, widget: text, required: false }
+      - { label: "Times (Greek)", name: times, widget: string, required: false }
+      - { label: "Times - to confirm (Greek)", name: times_note, widget: string, required: false }
+      - label: Venue (Greek)
+        name: venue
+        widget: object
+        required: false
+        fields:
+          - { label: Name, name: name, widget: string, required: false }
+          - { label: "Town / area", name: area, widget: string, required: false }
+          - { label: Address, name: address, widget: string, required: false }
+      - { label: "Photo description (Greek)", name: image_alt, widget: string, required: false }
+      - { label: "Message above the button (Greek)", name: booking_message, widget: string, required: false }
+      - label: "Price option names, in the same order as English"
+        name: prices
+        widget: list
+        required: false
+        fields:
+          - { label: "Option name", name: label, widget: string }
+          - { label: Note, name: note, widget: string, required: false }
+      - { label: "Price note (Greek)", name: price_note, widget: text, required: false }
+      - { label: "Deposit note (Greek)", name: deposit_note, widget: text, required: false }
+      - { label: "What's included (Greek)", name: included, widget: list, required: false }
+      - { label: "Not included (Greek)", name: not_included, widget: list, required: false }
+      - { label: "Cancellation summary (Greek)", name: cancellation, widget: text, required: false }
+      - label: "Facilitator bios, in the same order as English"
+        name: facilitators
+        widget: list
+        required: false
+        fields:
+          - { label: "Short bio", name: bio, widget: text }
+      - { label: "Description (Greek)", name: body, widget: markdown, required: false }
+
+  - name: shop_el
+    label: "Shop - Greek text"
+    folder: src/translations/el/shop
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title (Greek, optional)", name: title, widget: string, required: false }
+      - { label: "Category (Greek)", name: category_label, widget: string, required: false }
+      - { label: "Summary (Greek)", name: summary, widget: text, required: false }
+      - { label: "Photo description (Greek)", name: image_alt, widget: string, required: false }
+      - label: "Option names, in the same order as English"
+        name: options
+        widget: list
+        required: false
+        fields:
+          - { label: Label, name: label, widget: string }
+      - { label: "Note (Greek)", name: note, widget: text, required: false }
+      - { label: "Description (Greek)", name: body, widget: markdown, required: false }
+
+  - name: journal_el
+    label: "Journal - Greek title and teaser"
+    folder: src/translations/el/journal
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title (Greek)", name: title, widget: string }
+      - { label: "Teaser (Greek)", name: teaser, widget: text }
+      - { label: "Photo description (Greek)", name: image_alt, widget: string, required: false }
+      - { label: "Article (Greek, optional - leave empty to show the original)", name: body, widget: markdown, required: false }
+
+  - name: pages_el
+    label: "Pages - Greek"
+    files:
+      - { label: "Η ιστορία μας", name: about_el, file: src/el/about/index.md, fields: [{ label: Title, name: title, widget: string }, { label: Lead, name: lead, widget: string }, { label: Body, name: body, widget: markdown }] }
+      - { label: "Συμμετοχή", name: get_involved_el, file: src/el/get-involved.md, fields: [{ label: Title, name: title, widget: string }, { label: Lead, name: lead, widget: string }, { label: Body, name: body, widget: markdown }] }
+      - { label: "Μετακίνηση & Διαμονή", name: travel_el, file: src/el/travel-and-accommodation.md, fields: [{ label: Title, name: title, widget: string }, { label: Lead, name: lead, widget: string }, { label: Body, name: body, widget: markdown }] }
+      - { label: "Όροι & Προϋποθέσεις", name: terms_el, file: src/el/terms.md, fields: [{ label: Title, name: title, widget: string }, { label: "Still a draft", name: draft, widget: boolean }, { label: Body, name: body, widget: markdown }] }
+      - { label: "Πολιτική Ακυρώσεων & Επιστροφών", name: refund_el, file: src/el/refund-policy.md, fields: [{ label: Title, name: title, widget: string }, { label: "Still a draft", name: draft, widget: boolean }, { label: Body, name: body, widget: markdown }] }
+      - { label: "Απόρρητο & Cookies", name: privacy_el, file: src/el/privacy.md, fields: [{ label: Title, name: title, widget: string }, { label: "Still a draft", name: draft, widget: boolean }, { label: Body, name: body, widget: markdown }] }
+
   - name: settings
     label: Site settings
     files:
@@ -200,9 +291,9 @@ collections:
             name: items
             widget: list
             fields:
-              - { label: Question, name: q, widget: string }
-              - { label: Answer, name: a, widget: text }
-              - { label: "Internal note - to confirm (optional)", name: note, widget: string, required: false }
+              - { label: Question, name: q, widget: object, fields: [{ label: English, name: en, widget: string }, { label: "Ελληνικά", name: el, widget: string }] }
+              - { label: Answer, name: a, widget: object, fields: [{ label: English, name: en, widget: text }, { label: "Ελληνικά", name: el, widget: text }] }
+              - { label: "Internal note - to confirm (optional)", name: note, widget: object, required: false, fields: [{ label: English, name: en, widget: string, required: false }, { label: "Ελληνικά", name: el, widget: string, required: false }] }
       - label: Team
         name: team
         file: src/_data/team.json
@@ -213,5 +304,6 @@ collections:
             fields:
               - { label: Name, name: name, widget: string }
               - { label: Roles, name: roles, widget: list }
+              - { label: "Roles (Greek)", name: roles_el, widget: list, required: false }
               - { label: Email, name: email, widget: string, required: false }
               - { label: Photo, name: photo, widget: image, required: false }

@@ -1,20 +1,20 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/"><img src="/assets/img/logo.webp" width="260" height="53" alt="Mind Body Spirit Cyprus - home"></a>
-    <nav class="main-nav" aria-label="Main">
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+    <a class="brand" href="/"><img src="/assets/img/logo.webp" width="260" height="53" alt="{{ 'a11y.logo' | t(lang) }}"></a>
+    <nav class="main-nav" aria-label="{{ 'a11y.mainNav' | t(lang) }}">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">{{ "nav.menu" | t(lang) }}</button>
       <ul id="nav-list">
         {% for item in navigation.main %}
-        <li><a href="{{ item.url }}"{% if page.url == item.url or (item.url != '/' and page.url.startsWith(item.url)) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% set target = item.url | lurl(lang) %}
+        <li><a href="{{ item.url }}"{% if page.url == target or (item.url != '/' and page.url.startsWith(target)) %} aria-current="page"{% endif %}>{{ item.key | t(lang) }}</a></li>
         {% endfor %}
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-primary btn-book" href="/whats-on/#book-now">Book</a>
-      <div class="lang-switch" aria-label="Language">
+      <a class="btn btn-primary btn-book" href="/whats-on/#book-now">{{ "nav.book" | t(lang) }}</a>
+      <div class="lang-switch" role="group" aria-label="{{ 'a11y.language' | t(lang) }}">
         {% for l in site.languages %}
-          {% if l.active %}<a href="/" lang="{{ l.code }}" aria-current="true" title="{{ l.label }}">{{ l.short }}</a>
-          {% else %}<span class="lang-soon" lang="{{ l.code }}" aria-disabled="true" title="{{ l.note }}">{{ l.short }}</span>{% endif %}
+          <a href="{{ page.url | altUrl(l.code) }}" lang="{{ l.code }}" hreflang="{{ l.code }}" title="{{ l.label }}" data-lang-switch{% if l.code == lang %} aria-current="true"{% endif %}>{{ l.short }}</a>
         {% endfor %}
       </div>
     </div>

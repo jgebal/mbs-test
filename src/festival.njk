@@ -1,26 +1,29 @@
 ---
 layout: layouts/base.njk
-title: MBS Wellbeing Festival
-description: The next Mind, Body & Spirit Wellbeing Festival in Cyprus.
-permalink: /festival/
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '' if lang == 'en' else '/' + lang }}/festival/"
+eleventyComputed:
+  title: "{{ 'festival.title' | t(lang) }}"
+  description: "{{ 'festival.description' | t(lang) }}"
 ---
 {%- set fests = collections.upcomingEvents | where("category", "Festival") -%}
 {%- set f = fests[0] -%}
 <div class="container section narrow">
   <header class="page-header">
-    <p class="eyebrow">The MBS Wellbeing Festival</p>
-    <h1>{% if f %}{{ f.data.title }}{% else %}The MBS Wellbeing Festival{% endif %}</h1>
-    {% if f %}<p class="lead">{{ f.data.start | dateRange(f.data.end) }} &middot; {{ f.data.venue.name }}, {{ f.data.venue.area }}</p>{% endif %}
+    <p class="eyebrow">{{ "festival.title" | t(lang) }}</p>
+    {% if f %}{% set fd = f | eventData(lang) %}{% endif %}
+    <h1>{% if f %}{{ fd.title }}{% else %}{{ "festival.title" | t(lang) }}{% endif %}</h1>
+    {% if f %}<p class="lead">{{ fd.start | dateRange(fd.end, lang) }} &middot; {{ fd.venue.name }}, {{ fd.venue.area }}</p>{% endif %}
   </header>
   {% if f %}
-    {% set fImg = f.data.image | bestImage(f.data.image_fallback) %}{% if fImg %}<img class="event-image" src="{{ fImg }}" alt="{{ f.data.image_alt }}">{% endif %}
-    <p>{{ f.data.summary }}</p>
-    <p><a class="btn btn-primary" href="{{ f.url }}">Dates, tickets and details</a> {% if f.data.has_timetable %}<a class="btn btn-ghost" href="{{ f.url }}timetable/">Timetable</a>{% endif %}</p>
+    {% set fImg = fd.image | bestImage(fd.image_fallback) %}{% if fImg %}<img class="event-image" src="{{ fImg }}" alt="{{ fd.image_alt }}">{% endif %}
+    <p>{{ fd.summary }}</p>
+    <p><a class="btn btn-primary" href="{{ f.url }}">{{ "festival.details" | t(lang) }}</a> {% if fd.has_timetable %}<a class="btn btn-ghost" href="{{ f.url }}timetable/">{{ "festival.timetable" | t(lang) }}</a>{% endif %}</p>
   {% else %}
-    <p>The dates of the next festival will be announced soon. <a href="/whats-on/">See what's on</a>.</p>
+    <p>{{ "festival.tba" | t(lang) | safe }}</p>
   {% endif %}
-  <h2>Previous festivals</h2>
+  <h2>{{ "festival.previous" | t(lang) }}</h2>
   <ul>
-    {% for e in collections.pastEvents | where("category", "Festival") %}<li><a href="{{ e.url }}">{{ e.data.title }}</a> - {{ e.data.start | dateRange(e.data.end) }}</li>{% endfor %}
+    {% for e in collections.pastEvents | where("category", "Festival") %}{% set ed = e | eventData(lang) %}<li><a href="{{ e.url }}">{{ ed.title }}</a> - {{ ed.start | dateRange(ed.end, lang) }}</li>{% endfor %}
   </ul>
 </div>
