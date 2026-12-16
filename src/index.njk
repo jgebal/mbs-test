@@ -22,8 +22,9 @@ permalink: /
       </div>
       {% endif %}
     </div>
-    {% if next and next.data.image and (next.data.image | imageExists) %}
-    <img class="hero-image" src="{{ next.data.image }}" alt="{{ next.data.image_alt }}">
+    {% set heroImg = next.data.image | bestImage(next.data.image_fallback) if next else "" %}
+    {% if heroImg %}
+    <img class="hero-image" src="{{ heroImg }}" alt="{{ next.data.image_alt }}">
     {% endif %}
   </div>
 </section>
@@ -59,12 +60,14 @@ permalink: /
   </div>
 </section>
 
+{% set galleryLimit = 4 %}{% set galleryTitle = "Snapshots from MBS festivals" %}{% include "partials/gallery.njk" %}
+
 <section class="container section">
   <div class="section-head">
     <h2>From the journal</h2>
     <a href="/journal/">Read the journal</a>
   </div>
   <ul class="journal-list">
-    {% for j in journal %}<li><h3>{{ j.title }}</h3><p>{{ j.teaser }}</p></li>{% endfor %}
+    {% for j in collections.journal | reverse %}<li><h3><a href="{{ j.url }}">{{ j.data.title }}</a></h3><p>{{ j.data.teaser }}</p></li>{% endfor %}
   </ul>
 </section>

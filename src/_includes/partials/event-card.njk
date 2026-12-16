@@ -1,8 +1,9 @@
 {%- set ev = item -%}
 <article class="event-card" data-end="{{ ev.data.end | iso }}" data-category="{{ ev.data.category }}" data-status="{{ ev.data.booking.status }}">
   <a class="card-link" href="{{ ev.url }}">
-    {% if ev.data.image and (ev.data.image | imageExists) %}
-      <img src="{{ ev.data.image }}" alt="{{ ev.data.image_alt }}" loading="lazy">
+    {% set cardImg = ev.data.image | bestImage(ev.data.image_fallback) %}
+    {% if cardImg %}
+      <img src="{{ cardImg }}" alt="{{ ev.data.image_alt }}" loading="lazy">
     {% else %}
       <div class="card-placeholder" aria-hidden="true"><span>{{ ev.data.category }}</span></div>
     {% endif %}

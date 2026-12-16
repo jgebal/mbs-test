@@ -10,5 +10,7 @@ booking:
   status: enquire
 prices: []
 archive_only: true
+image: /assets/img/live/ecstatic-dance-2025.webp
+image_alt: "Ecstatic Dance closing event poster"
 ---
 This event was part of the MBS Agenda. It took place on the dates shown above.

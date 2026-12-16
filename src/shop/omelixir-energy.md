@@ -6,6 +6,8 @@ summary: A natural morning drink for physical and mental wellbeing, developed by
 options:
   - { label: "Ómelixir ENERGY (21 servings)", amount: 57 }
   - { label: "Ómelixir ENERGY refill (21 servings)", amount: 53 }
+image: /assets/img/live/shop-omelixir-energy.webp
+image_alt: "Omelixir ENERGY jar"
 ---
 Are you looking for a morning drink that not only wakes you up but also supports your vitality in the long run? Ómelixir ENERGY combines the highest quality natural ingredients for physical and mental well-being. Developed by naturopath Mgr. Lenka Ptáčníková, this formula provides an instant energy boost while also aiding in regeneration and resilience.
 

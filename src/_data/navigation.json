@@ -12,6 +12,7 @@
     { "label": "Team", "url": "/about/team/" },
     { "label": "Get involved", "url": "/get-involved/" },
     { "label": "FAQ", "url": "/faq/" },
+    { "label": "Travel & accommodation", "url": "/travel-and-accommodation/" },
     { "label": "Journal", "url": "/journal/" }
   ],
   "legal": [

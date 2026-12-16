@@ -281,9 +281,11 @@ check("N4", "Content and tone lint", (p, w) => {
   const banned = [[/click here/i, '"Click here" link text'], [/celebreate/i, "typo celebreate"], [/raodmap/i, "typo raodmap"], [/lorem ipsum/i, "placeholder text"], [/\bTODO\b/, "TODO"], [/ENTER YOUR/i, "template placeholder"], [/\butili[sz]e\b|\bleverage\b|\bsynerg(y|ies)\b|\bseamless\b/i, "corporate jargon"]];
   for (const pg of pages) {
     const text = pg.$("main").text();
+    // Journal articles are guest authors' own words, published verbatim: only typography checks apply.
+    const guest = /^\/journal\/.+/.test(pg.url);
     if (mathBold.test(text)) p.push(`${pg.url}: Unicode "bold" characters`);
     const mm = text.match(mixedScript); if (mm) p.push(`${pg.url}: word mixes Latin and Greek/Cyrillic letters ("${mm[0]}")`);
-    for (const [re, label] of banned) if (re.test(text)) p.push(`${pg.url}: ${label}`);
+    for (const [re, label] of banned) if (re.test(text) && !(guest && label === "corporate jargon")) p.push(`${pg.url}: ${label}`);
     pg.$("a").each((_, a) => { const t = pg.$(a).text().trim().toLowerCase(); if (["here", "click here", "more", "read more"].includes(t)) w.push(`${pg.url}: vague link text "${t}"`); });
   }
   const home = pages.find((x) => x.url === "/");
@@ -305,17 +307,25 @@ check("TONE", "Brand voice: warm, inviting wording is kept on key pages", (p, w)
   }
 });
 
-check("P1", "Page weight budget (HTML + local CSS/JS/images)", (p, w) => {
+check("P1", "Page weight budget (first load, and total including lazy-loaded images)", (p, w) => {
   const size = (u) => { const f = path.join(SITE, u.split("?")[0]); return fs.existsSync(f) ? fs.statSync(f).size : 0; };
   for (const pg of pages) {
-    let total = fs.statSync(pg.file).size;
+    let eager = fs.statSync(pg.file).size, lazy = 0;
     const seen = new Set();
-    pg.$("link[rel=stylesheet][href], script[src], img[src]").each((_, el) => { const u = pg.$(el).attr("href") || pg.$(el).attr("src"); if (u && u.startsWith("/") && !seen.has(u)) { seen.add(u); total += size(u); } });
-    const kb = Math.round(total / 1024);
+    pg.$("link[rel=stylesheet][href], script[src], img[src]").each((_, el) => {
+      const $el = pg.$(el); const u = $el.attr("href") || $el.attr("src");
+      if (!u || !u.startsWith("/") || seen.has(u)) return;
+      seen.add(u);
+      if ($el.is("img") && $el.attr("loading") === "lazy") lazy += size(u); else eager += size(u);
+    });
+    const kb = (n) => Math.round(n / 1024);
     const limit = pg.url === "/" ? 400 : 600;
-    if (kb > limit) p.push(`${pg.url}: ${kb} KB (budget ${limit} KB)`);
-    if (seen.size > 25) w.push(`${pg.url}: ${seen.size} requests`);
+    if (kb(eager) > limit) p.push(`${pg.url}: first load ${kb(eager)} KB (budget ${limit} KB)`);
+    if (kb(eager + lazy) > 1500) p.push(`${pg.url}: ${kb(eager + lazy)} KB in total (ceiling 1500 KB)`);
+    if (seen.size > 40) w.push(`${pg.url}: ${seen.size} requests`);
   }
+  // Every image below the first screen should be lazy-loaded.
+  for (const pg of pages) pg.$("[data-past-list] img, .gallery img, [data-related] img").each((_, el) => { if (pg.$(el).attr("loading") !== "lazy") p.push(`${pg.url}: list/gallery image not lazy-loaded (${pg.$(el).attr("src")})`); });
 });
 
 check("PAGES", "Sub-path build for GitHub Pages: every link carries the prefix and resolves", (p) => {

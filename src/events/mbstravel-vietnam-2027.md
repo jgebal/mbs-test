@@ -25,6 +25,8 @@ included:
   - Travel insurance including COVID-19
 cancellation: "Cancellation terms for MBS Travels are set out in the Cancellation & Refund Policy and in the booking confirmation."
 travel_testimonials: true
+image: /assets/img/live/vietnam-2027.webp
+image_alt: "MBSTRAVELS Vietnam - Water Stories banner"
 ---
 *"Travel far enough, you meet yourself."* - David Mitchell
 

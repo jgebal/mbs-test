@@ -3,7 +3,7 @@
 A working prototype of the redesigned **mbscyprus.com**, built from the findings in
 [`docs/assessment-v1.0.md`](docs/assessment-v1.0.md) and the plan in
 [`docs/proposal-v1.0.md`](docs/proposal-v1.0.md). How each finding was implemented and
-checked is in [`docs/verification-v1.0.md`](docs/verification-v1.0.md).
+checked is in [`docs/verification-v1.1.md`](docs/verification-v1.1.md).
 
 > **Everything external is mocked.** Payments, emails, forms, maps and social links do not
 > connect to anything. The prototype makes no network requests (enforced by a Content
@@ -62,7 +62,7 @@ Booking status options:
 - **Sold out** - shows a waiting-list note.
 
 Text marked in yellow on the site ("To confirm") is information that MBS still needs to check.
-See the list at the end of `docs/verification-v1.0.md`.
+See the list at the end of `docs/verification-v1.1.md`.
 
 ## Automated self-checks
 
@@ -90,9 +90,20 @@ move to the archive on their own.
 
 ## Images
 
-Six images (logo, festival banner, 25-years logo, Deep Blue Exhale, Nicosia day) were taken from
-the live site and compressed. Events without an image show a coloured placeholder card. In the
-editor, add a photo and its description to any event.
+Six images (logo, festival banner, 25-years logo, Deep Blue Exhale, Nicosia day) are stored in
+the repository. Around 47 more photos from the live mbscyprus.com site - event posters, journal
+photos, team portraits, shop products, the festival map and a gallery of festival photos - are
+listed in `src/_data/liveImages.json` and downloaded on demand:
+
+```
+npm run fetch-images            # downloads missing photos into src/assets/img/live/
+npm run fetch-images -- --force # downloads all of them again
+```
+
+The script compresses each photo to a small WebP file. The GitHub Pages workflow runs it on every
+build, so the public demo always has them. Locally, run it once on a computer with internet
+access; you can commit `src/assets/img/live/` if you want the repository to be complete. Pages
+show a placeholder card (or leave out the gallery) for any photo that is not there.
 
 ## Technology
 

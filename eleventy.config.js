@@ -89,6 +89,9 @@ export default function (eleventyConfig) {
   // External links never leave the prototype: they go to a notice page.
   eleventyConfig.addFilter("ext", (url) => "/external/?to=" + encodeURIComponent(url));
   eleventyConfig.addFilter("imageExists", (src) => !!src && fs.existsSync(path.join("src", src)));
+  // First image in the list that exists on disk (live-site photos are optional downloads).
+  eleventyConfig.addFilter("bestImage", (...srcs) => srcs.flat().find((s) => s && fs.existsSync(path.join("src", s))) || "");
+  eleventyConfig.addFilter("startsWith", (arr, key, prefix) => (arr || []).filter((x) => String(x[key]).startsWith(prefix)));
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("where", (arr, key, val) => (arr || []).filter((x) => (x.data ? x.data[key] : x[key]) === val));

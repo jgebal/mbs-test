@@ -10,5 +10,7 @@ booking:
   status: enquire
 prices: []
 archive_only: true
+image: /assets/img/live/cappadocia-2025.webp
+image_alt: "Hot air balloons over Cappadocia"
 ---
 This event was part of the MBS Agenda. It took place on the dates shown above.

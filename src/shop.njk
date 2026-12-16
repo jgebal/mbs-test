@@ -8,7 +8,7 @@ permalink: /shop/
 {% for p in collections.products %}
   <article class="event-card product-card">
     <a class="card-link" href="{{ p.url }}">
-      {% if p.data.image and (p.data.image | imageExists) %}<img src="{{ p.data.image }}" alt="{{ p.data.image_alt }}" loading="lazy">
+      {% set pImg = p.data.image | bestImage %}{% if pImg %}<img src="{{ pImg }}" alt="{{ p.data.image_alt }}" loading="lazy">
       {% else %}<div class="card-placeholder" aria-hidden="true"><span>{{ p.data.category }}</span></div>{% endif %}
       <div class="card-body">
         <p class="card-meta"><span class="tag">{{ p.data.category }}</span></p>
@@ -19,4 +19,4 @@ permalink: /shop/
   </article>
 {% endfor %}
 </div>
-<p class="small">Prices include VAT and all fees. Delivery or collection details are confirmed by email after your order. Product photos are not included in this prototype.</p>
+<p class="small">Prices include VAT and all fees. Delivery or collection details are confirmed by email after your order.</p>

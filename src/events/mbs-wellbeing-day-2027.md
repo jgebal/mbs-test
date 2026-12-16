@@ -10,8 +10,6 @@ venue:
   area: Limassol
   address: 52 Amathus Avenue, Pyrgos, Limassol, Cyprus
   map: https://g.page/StRaphaelResort?share
-image: /assets/img/mbs-25-years.webp
-image_alt: "Mind, Body & Spirit Cyprus 25 years anniversary logo"
 summary: A beachfront day of sound healing, yoga, Tai Chi, workshops, live music and the MBS Outdoor Marketplace.
 booking:
   status: coming_soon
@@ -31,6 +29,11 @@ included:
   - Family activities including Laughter Yoga and Kids Yoga
   - Free entrance to the MBS Marketplace
 cancellation: Tickets can be transferred to another person up to the day of the event. See the Cancellation & Refund Policy.
+image: /assets/img/live/wellbeing-day-banner.webp
+image_fallback: /assets/img/mbs-25-years.webp
+image_alt: "MBS Wellbeing Day web banner"
+venue_map: true
+show_gallery: true
 ---
 For over 25 years, Mind, Body & Spirit Cyprus has been creating transformative experiences, bringing people together in a shared journey of self-discovery, healing, and connection. Join a community that cherishes growth, renewal, and joy, and step into a day designed to uplift your mind, energize your body, and nourish your spirit.
 
@@ -57,7 +60,3 @@ Set against the serene backdrop of the St. Raphael Resort in Limassol, our festi
 9. **Delicious bites:** healthy, homemade bites from the MBS mini marketplace and delights from Seashells Vegan Restaurant on the beachfront.
 
 **Bonus:** meet like-minded people, take a refreshing dip in the sea right next to the venue, or relax under the shade of the trees with a good book.
-
-## Staying overnight
-
-Accommodation is available at the resort for those who would like to stay for the weekend. Contact the hotel directly and mention MBS.

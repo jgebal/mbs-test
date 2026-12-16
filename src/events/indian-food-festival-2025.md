@@ -10,5 +10,7 @@ booking:
   status: enquire
 prices: []
 archive_only: true
+image: /assets/img/live/indian-food-festival-2025.webp
+image_alt: "Indian Food Festival poster"
 ---
 This event was part of the MBS Agenda. It took place on the dates shown above.

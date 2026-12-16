@@ -11,8 +11,6 @@ venue:
   area: Limassol
   address: 52 Amathus Avenue, Pyrgos, Limassol, Cyprus
   map: https://g.page/StRaphaelResort?share
-image: /assets/img/festival-banner.webp
-image_alt: "The MBS Wellbeing Festival banner with the festival logo"
 summary: Two days of 70+ exhibitors, 80+ lectures and workshops, yoga, healing and community at the beautiful St. Raphael Resort in Limassol.
 booking:
   status: coming_soon
@@ -25,6 +23,11 @@ included:
   - Yoga and movement classes for all levels, with activities for children
 cancellation: Day tickets can be transferred to another person. See the Cancellation & Refund Policy for details.
 has_timetable: true
+image: /assets/img/live/festival-banner-large.webp
+image_fallback: /assets/img/festival-banner.webp
+image_alt: "The MBS Wellbeing Festival banner with the festival logo"
+venue_map: true
+show_gallery: true
 ---
 The 2026 edition of the MBS Wellbeing Festival celebrated 25 years of Mind, Body and Spirit Cyprus, honouring a quarter century of holistic living, conscious community, and spiritual exploration.
 
@@ -44,7 +47,3 @@ Join us on November 13th & 14th 2027, at the beautiful St. Raphael Resort in Lim
 The MBS Wellbeing Festival is a sacred space for personal growth, holistic health, and spiritual exploration. Whether you are drawn to ancient practices, modern science, or a blend of both, you'll find inspiration and tools to nurture your emotional, mental, and physical wellbeing.
 
 Join us this November and step into a weekend of healing, connection, and transformation, where Autumn's essence reminds us of the beauty of release and the joy of new beginnings.
-
-## Staying overnight
-
-Accommodation is available at the St Raphael Hotel & Resort. MBS does not make hotel bookings: contact the hotel directly and mention that you are an MBS visitor to benefit from the offer.

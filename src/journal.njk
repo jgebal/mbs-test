@@ -4,7 +4,18 @@ title: Journal
 lead: Stories, interviews and insights from the MBS community.
 permalink: /journal/
 ---
-<ul class="journal-list">
-  {% for j in journal %}<li><h2>{{ j.title }}</h2><p>{{ j.teaser }}</p></li>{% endfor %}
-</ul>
-<p class="small">Full articles are not part of this prototype. In the live site each title opens the article.</p>
+<div class="card-grid">
+  {% for j in collections.journal | reverse %}
+  <article class="event-card">
+    <a class="card-link" href="{{ j.url }}">
+      {% set jImg = j.data.image | bestImage %}
+      {% if jImg %}<img src="{{ jImg }}" alt="{{ j.data.image_alt }}" loading="lazy">{% else %}<div class="card-placeholder" aria-hidden="true"><span>Journal</span></div>{% endif %}
+      <div class="card-body">
+        <p class="card-meta">{{ j.date | longDate }}</p>
+        <h2 class="card-title">{{ j.data.title }}</h2>
+        <p class="card-venue">{{ j.data.teaser }}</p>
+      </div>
+    </a>
+  </article>
+  {% endfor %}
+</div>

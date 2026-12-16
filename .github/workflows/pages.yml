@@ -30,6 +30,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Photos from the live mbscyprus.com site (see src/_data/liveImages.json).
+      # Cached between runs; only missing images are downloaded.
+      - uses: actions/cache@v4
+        with:
+          path: src/assets/img/live
+          key: live-images-${{ hashFiles('src/_data/liveImages.json') }}
+      - name: Download photos from the live site
+        run: npm run fetch-images
       - name: Self-checks (build + structure + behaviour)
         run: npm test
         env:

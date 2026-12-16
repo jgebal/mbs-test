@@ -5,7 +5,7 @@ layout: layouts/base.njk
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>{{ title }}</span></nav>
   <h1>{{ title }}</h1>
   <p class="lead">{{ summary }}</p>
-  {% if image and (image | imageExists) %}<img class="event-image" src="{{ image }}" alt="{{ image_alt }}" width="300" height="300">{% endif %}
+  {% set pImg = image | bestImage %}{% if pImg %}<img class="event-image product-image" src="{{ pImg }}" alt="{{ image_alt }}">{% endif %}
   <div class="prose">{{ content | safe }}</div>
   <form class="card buy-box" action="/book/" method="get">
     <input type="hidden" name="product" value="{{ page.fileSlug }}">

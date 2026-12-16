@@ -10,5 +10,7 @@ booking:
   status: enquire
 prices: []
 archive_only: true
+image: /assets/img/live/intuitive-medicine-2026.webp
+image_alt: "Mitsch Kohn on stage"
 ---
 This event was part of the MBS Agenda. It took place on the dates shown above.

@@ -10,5 +10,7 @@ booking:
   status: enquire
 prices: []
 archive_only: true
+image: /assets/img/live/nataraj-2026.webp
+image_alt: "Pepe Danza, facilitator of the Nataraj trance dance"
 ---
 This event was part of the MBS Agenda. It took place on the dates shown above.

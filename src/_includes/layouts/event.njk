@@ -18,8 +18,9 @@ layout: layouts/base.njk
 
   <div class="event-layout">
     <div class="event-main">
-      {% if image and (image | imageExists) %}
-        <img class="event-image" src="{{ image }}" alt="{{ image_alt }}">
+      {% set heroImg = image | bestImage(image_fallback) %}
+      {% if heroImg %}
+        <img class="event-image" src="{{ heroImg }}" alt="{{ image_alt }}">
       {% endif %}
       {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
       <div class="prose">
@@ -32,6 +33,15 @@ layout: layouts/base.njk
         {% for f in facilitators %}
           <div class="person"><h3>{{ f.name }}</h3><p>{{ f.bio }}</p></div>
         {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if venue_map %}
+      <section class="venue-info">
+        <h2>Getting there and staying over</h2>
+        <p>Coming from abroad or from another town? See <a href="/travel-and-accommodation/">travel and accommodation</a> for buses, airport shuttles and the hotel offer for MBS visitors.</p>
+        {% set mapImg = "/assets/img/live/festival-venue-map.webp" | bestImage %}
+        {% if mapImg %}<figure><img src="{{ mapImg }}" alt="Map of the festival rooms and outdoor areas at St Raphael Resort" loading="lazy"><figcaption class="small">Festival map from a previous edition - rooms may change.</figcaption></figure>{% endif %}
       </section>
       {% endif %}
 
@@ -137,6 +147,8 @@ layout: layouts/base.njk
 
     </aside>
   </div>
+
+  {% if show_gallery %}{% set galleryTitle = "Have a taste of previous MBS festivals" %}{% include "partials/gallery.njk" %}{% endif %}
 
   {% set related = collections.upcomingEvents | where("category", category) %}
   {% if related.length > 1 or past %}

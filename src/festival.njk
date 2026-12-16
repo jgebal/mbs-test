@@ -13,7 +13,7 @@ permalink: /festival/
     {% if f %}<p class="lead">{{ f.data.start | dateRange(f.data.end) }} &middot; {{ f.data.venue.name }}, {{ f.data.venue.area }}</p>{% endif %}
   </header>
   {% if f %}
-    {% if f.data.image and (f.data.image | imageExists) %}<img class="event-image" src="{{ f.data.image }}" alt="{{ f.data.image_alt }}">{% endif %}
+    {% set fImg = f.data.image | bestImage(f.data.image_fallback) %}{% if fImg %}<img class="event-image" src="{{ fImg }}" alt="{{ f.data.image_alt }}">{% endif %}
     <p>{{ f.data.summary }}</p>
     <p><a class="btn btn-primary" href="{{ f.url }}">Dates, tickets and details</a> {% if f.data.has_timetable %}<a class="btn btn-ghost" href="{{ f.url }}timetable/">Timetable</a>{% endif %}</p>
   {% else %}

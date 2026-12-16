@@ -42,6 +42,7 @@ collections:
           - { label: Address, name: address, widget: string, required: false }
           - { label: "Map link", name: map, widget: string, required: false }
       - { label: Photo, name: image, widget: image, required: false }
+      - { label: "Photo used if the main photo is missing (optional)", name: image_fallback, widget: string, required: false }
       - { label: "Photo description (alt text) - required if there is a photo", name: image_alt, widget: string, required: false }
       - { label: "Short summary (1-2 sentences, used on cards)", name: summary, widget: text }
       - label: Booking
@@ -81,6 +82,8 @@ collections:
           - { label: Name, name: name, widget: string }
           - { label: "Short bio", name: bio, widget: text }
       - { label: "Has a timetable page", name: has_timetable, widget: boolean, required: false }
+      - { label: "Show venue map and travel info", name: venue_map, widget: boolean, required: false }
+      - { label: "Show photo gallery from previous festivals", name: show_gallery, widget: boolean, required: false }
       - { label: "Description", name: body, widget: markdown }
 
   - name: shop
@@ -106,6 +109,24 @@ collections:
           - { label: "Price in EUR", name: amount, widget: number, value_type: float }
       - { label: Note, name: note, widget: text, required: false }
       - { label: Description, name: body, widget: markdown }
+
+  - name: journal
+    label: Journal
+    label_singular: Article
+    folder: src/journal
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{date}} - {{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true }
+      - { label: Author, name: author, widget: string, required: false }
+      - { label: "Teaser (one sentence)", name: teaser, widget: text }
+      - { label: Photo, name: image, widget: image, required: false }
+      - { label: "Photo description (alt text)", name: image_alt, widget: string, required: false }
+      - { label: Article, name: body, widget: markdown }
 
   - name: pages
     label: Pages
@@ -193,3 +214,4 @@ collections:
               - { label: Name, name: name, widget: string }
               - { label: Roles, name: roles, widget: list }
               - { label: Email, name: email, widget: string, required: false }
+              - { label: Photo, name: photo, widget: image, required: false }

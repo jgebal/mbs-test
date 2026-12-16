@@ -7,14 +7,16 @@
         "Holistic Business Mentor",
         "MBS Travel Leader"
       ],
-      "email": "marlen@mbscyprus.com"
+      "email": "marlen@mbscyprus.com",
+      "photo": "/assets/img/live/team-marilena.webp"
     },
     {
       "name": "Emi Pieridou",
       "roles": [
         "MBS Client Services"
       ],
-      "email": "emi@mbscyprus.com"
+      "email": "emi@mbscyprus.com",
+      "photo": "/assets/img/live/team-emi.webp"
     },
     {
       "name": "Alexander Vasiliou",
@@ -22,7 +24,8 @@
         "MBS Presentations Coordinator",
         "MBS Events Planning"
       ],
-      "email": "alex@mbscyprus.com"
+      "email": "alex@mbscyprus.com",
+      "photo": "/assets/img/live/team-alexander.webp"
     },
     {
       "name": "Vicky Christou",
@@ -30,14 +33,24 @@
         "MBS Social Media and Communications",
         "MBS Photographer"
       ],
-      "email": "cvicky@mbscyprus.com"
+      "email": "cvicky@mbscyprus.com",
+      "photo": "/assets/img/live/team-vicky.webp"
+    },
+    {
+      "name": "Nataly Neocleous",
+      "roles": [
+        "MBS Art Director"
+      ],
+      "email": "natalie@mbscyprus.com",
+      "photo": "/assets/img/live/team-nataly.webp"
     },
     {
       "name": "Christina Lefkati",
       "roles": [
         "MBS Client Services and Event Planning"
       ],
-      "email": ""
+      "email": "",
+      "photo": "/assets/img/live/team-christina.webp"
     }
   ]
 }

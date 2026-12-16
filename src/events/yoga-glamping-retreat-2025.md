@@ -9,5 +9,7 @@ booking:
   status: enquire
 prices: []
 archive_only: true
+image: /assets/img/live/yoga-glamping-2025.webp
+image_alt: "Yoga Glamping Retreat poster"
 ---
 This event was part of the MBS Agenda. It took place on the dates shown above.

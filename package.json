@@ -11,7 +11,8 @@
     "dev": "run-p cms start",
     "check": "node tests/run-checks.mjs && node tests/behaviour.mjs",
     "test": "eleventy --quiet && node tests/run-checks.mjs && node tests/behaviour.mjs",
-    "check:cms": "node tests/cms-smoke.mjs"
+    "check:cms": "node tests/cms-smoke.mjs",
+    "fetch-images": "node scripts/fetch-images.mjs"
   },
   "license": "UNLICENSED",
   "devDependencies": {
@@ -20,6 +21,7 @@
     "decap-server": "^3.12.0",
     "gray-matter": "^4.0.3",
     "jsdom": "^31.3.0",
-    "npm-run-all2": "^9.1.0"
+    "npm-run-all2": "^9.1.0",
+    "sharp": "^0.35.6"
   }
 }

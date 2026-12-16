@@ -8,6 +8,8 @@ permalink: /about/team/
 <ul class="team-grid">
   {% for p in team.items %}
   <li class="person-card">
+    {% set ph = p.photo | bestImage %}
+    {% if ph %}<img class="team-photo" src="{{ ph }}" alt="Portrait of {{ p.name }}" width="150" height="150" loading="lazy">{% endif %}
     <h2>{{ p.name }}</h2>
     <p>{{ p.roles | join(" &middot; ") | safe }}</p>
     {% if p.email %}<p class="small">{{ p.email }}</p>{% endif %}
